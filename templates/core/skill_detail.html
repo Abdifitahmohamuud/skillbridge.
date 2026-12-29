@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}{{ skill.title }} with {{ skill.teacher.display_name }} · SkillBridge{% endblock %}
+{% block meta_description %}{{ skill.description|truncatewords:26 }}{% endblock %}
+{% block body_class %}page-skill-detail{% endblock %}
+
+{% block content %}
+{% url 'book_skill' skill.slug as book_url %}
+<section class="detail-section">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'skills' %}">Explore skills</a>
+      {% icon 'chevron-right' %}
+      <a href="{% url 'skills' %}?category={{ skill.category.slug }}">{{ skill.category.name }}</a>
+      {% icon 'chevron-right' %}
+      <span aria-current="page">{{ skill.title }}</span>
+    </nav>
+
+    {% if not skill.is_active %}
+      <div class="notice notice-warning" role="status">
+        {% icon 'pause' %}
+        <div>
+          <strong>This skill is paused.</strong>
+          <p>It is hidden from the public board and not accepting new requests.{% if is_owner %} Publish it again from the edit page whenever you are ready.{% endif %}</p>
+        </div>
+        {% if is_owner %}<a class="btn btn-sm btn-outline" href="{% url 'edit_skill' skill.slug %}">Edit skill</a>{% endif %}
+      </div>
+    {% endif %}
+
+    <div class="detail-layout">
+      <div class="detail-main">
+        <header class="detail-head">
+          <div class="detail-tags">
+            <span class="category-stamp"><span class="stamp-emoji" aria-hidden="true">{{ skill.category.icon }}</span>{{ skill.category.name }}</span>
+            <span class="level-tag">{{ skill.get_level_display }}</span>
+            {% if skill.is_active %}<span class="status-pill" data-status="accepted">Open for requests</span>{% endif %}
+          </div>
+          <h1 class="detail-title">{{ skill.title }}</h1>
+          <p class="detail-byline">
+            <span class="avatar avatar-xs tone-{{ skill.teacher.avatar_tone }}">{{ skill.teacher.initials }}</span>
+            Taught by <strong>{{ skill.teacher.display_name }}</strong>
+            {% if skill.teacher.location %}<span class="byline-sep">·</span> {{ skill.teacher.location }}{% endif %}
+          </p>
+        </header>
+
+        <div class="detail-facts" role="list" aria-label="Session at a glance">
+          <div class="fact-tile" role="listitem">
+            <span class="fact-icon tone-cobalt">{% icon 'clock' %}</span>
+            <div>
+              <span class="fact-label">Session length</span>
+              <strong class="fact-value">{{ skill.duration_label }}</strong>
+              <span class="fact-sub">One-to-one</span>
+            </div>
+          </div>
+          <div class="fact-tile" role="listitem">
+            <span class="fact-icon tone-lime">{% if skill.mode == 'online' %}{% icon 'monitor' %}{% else %}{% icon 'map-pin' %}{% endif %}</span>
+            <div>
+              <span class="fact-label">Format</span>
+              <strong class="fact-value">{{ skill.get_mode_display }}</strong>
+              <span class="fact-sub">{% if skill.mode == 'online' %}Video call{% elif skill.mode == 'in_person' %}Face to face{% else %}Your choice{% endif %}</span>
+            </div>
+          </div>
+          <div class="fact-tile" role="listitem">
+            <span class="fact-icon tone-lilac">{% icon 'graduation' %}</span>
+            <div>
+              <span class="fact-label">Level</span>
+              <strong class="fact-value">{{ skill.get_level_display }}</strong>
+              <span class="fact-sub">Come as you are</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="detail-block">
+          <h2 class="detail-heading">What you'll cover</h2>
+          <p class="detail-description">{{ skill.description|linebreaksbr }}</p>
+        </section>
+
+        <section class="detail-block detail-block-two">
+          <div class="detail-info-card">
+            <span class="detail-info-icon tone-lime">{% icon 'calendar' %}</span>
+            <h2 class="detail-heading">Typical availability</h2>
+            <p>{{ skill.availability }}</p>
+          </div>
+          <div class="detail-info-card">
+            <span class="detail-info-icon tone-sky">{% icon 'map-pin' %}</span>
+            <h2 class="detail-heading">Where you'll meet</h2>
+            {% if skill.needs_location %}
+              <p>{{ skill.location }}</p>
+            {% else %}
+              <p>Online. {{ skill.teacher.first_name }} will arrange the call link with you after accepting your request.</p>
+            {% endif %}
+          </div>
+        </section>
+
+        <section class="detail-block">
+          <div class="teacher-panel">
+            <span class="avatar avatar-xl tone-{{ skill.teacher.avatar_tone }}">{{ skill.teacher.initials }}</span>
+            <div class="teacher-panel-copy">
+              <p class="tiny-kicker">Your teacher</p>
+              <h2 class="teacher-panel-name">{{ skill.teacher.display_name }}</h2>
+              <p class="teacher-panel-bio">{{ skill.teacher.bio|default:"This member has not added a bio yet, but their skill description says it best." }}</p>
+              <div class="teacher-panel-stats">
+                <span><strong>{{ teacher_stats.active_skills }}</strong> active skill{{ teacher_stats.active_skills|pluralize }}</span>
+                <span><strong>{{ teacher_stats.completed_sessions }}</strong> session{{ teacher_stats.completed_sessions|pluralize }} completed</span>
+                <span>Member since {{ skill.teacher.date_joined|date:"M Y" }}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-block">
+          <h2 class="detail-heading">How a request works</h2>
+          <ol class="mini-steps">
+            <li>
+              <span class="mini-step-num">1</span>
+              <div><strong>Send your request.</strong><p>Pick a date and time, and tell {{ skill.teacher.first_name }} what you want to walk away knowing.</p></div>
+            </li>
+            <li>
+              <span class="mini-step-num">2</span>
+              <div><strong>Get a clear answer.</strong><p>Your teacher accepts or declines from their dashboard. You can track the status any time.</p></div>
+            </li>
+            <li>
+              <span class="mini-step-num">3</span>
+              <div><strong>Meet, learn, mark it done.</strong><p>Once the session happens, the teacher marks it complete. Then share something you know back.</p></div>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <aside class="detail-sidebar">
+        <div class="book-card">
+          <div class="book-card-top">
+            <span class="book-card-badge">{% icon 'sparkles' %} Free peer session</span>
+            <h2>Request this lesson</h2>
+            <p>Tell {{ skill.teacher.first_name }} what you want to learn and suggest a time. They will reply from their dashboard.</p>
+          </div>
+          <ul class="book-card-list">
+            <li>{% icon 'clock' %} <span>{{ skill.duration_label }} session</span></li>
+            <li>{% if skill.mode == 'online' %}{% icon 'monitor' %}{% elif skill.mode == 'in_person' %}{% icon 'map-pin' %}{% else %}{% icon 'globe' %}{% endif %} <span>{{ skill.get_mode_display }}{% if skill.needs_location %} · {{ skill.location }}{% endif %}</span></li>
+            <li>{% icon 'calendar' %} <span>{{ skill.availability }}</span></li>
+            <li>{% icon 'graduation' %} <span>{{ skill.get_level_display }}</span></li>
+          </ul>
+
+          {% if is_owner %}
+            <div class="book-card-owner">
+              <p class="book-card-owner-note">This is your skill.</p>
+              <a class="btn btn-primary btn-block" href="{% url 'edit_skill' skill.slug %}">{% icon 'edit' %} Edit this skill</a>
+              <a class="btn btn-ghost btn-block" href="{% url 'dashboard_skills' %}">Manage all my skills</a>
+            </div>
+          {% elif has_open_booking %}
+            <div class="book-card-notice">
+              {% icon 'info' %}
+              <p>You already have an open request for this skill. You will find its status in your dashboard.</p>
+            </div>
+            <a class="btn btn-outline btn-block" href="{% url 'dashboard' %}#sent">View your request {% icon 'arrow-right' %}</a>
+          {% elif skill.is_active %}
+            {% if user.is_authenticated %}
+              <a class="btn btn-primary btn-lg btn-block" href="{{ book_url }}">Request this lesson {% icon 'arrow-right' %}</a>
+            {% else %}
+              <a class="btn btn-primary btn-lg btn-block" href="{% url 'login' %}?next={{ book_url|urlencode }}">Log in to request {% icon 'arrow-right' %}</a>
+              <p class="book-card-foot">New to SkillBridge? <a class="inline-link" href="{% url 'register' %}?next={{ book_url|urlencode }}">Create a free account</a>.</p>
+            {% endif %}
+            <p class="book-card-secure">{% icon 'shield' %} No payment needed. Requests are free.</p>
+          {% else %}
+            <div class="book-card-notice">
+              {% icon 'pause' %}
+              <p>This skill is paused and not taking new requests right now.</p>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="sidebar-tip">
+          <span class="sidebar-tip-icon">{% icon 'message' %}</span>
+          <div>
+            <strong>A good request gets a faster yes.</strong>
+            <p>Mention what you already know and one thing you hope to be able to do after the session.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    {% if related_skills %}
+      <section class="related-section" aria-labelledby="related-title">
+        <div class="section-head section-head-inline">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Keep exploring</p>
+            <h2 class="section-title" id="related-title">More in {{ skill.category.name }}</h2>
+          </div>
+          <a class="btn btn-outline" href="{% url 'skills' %}?category={{ skill.category.slug }}">See the whole category {% icon 'arrow-right' %}</a>
+        </div>
+        <div class="skill-grid">
+          {% for related in related_skills %}
+            {% include "partials/skill_card.html" with skill=related %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

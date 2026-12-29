@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}{% if mode == 'edit' %}Edit {{ skill.title }}{% else %}Share a skill{% endif %} · SkillBridge{% endblock %}
+{% block meta_description %}Publish a skill on SkillBridge: describe what you will cover, when you are free and how you want to meet.{% endblock %}
+{% block body_class %}page-editor{% endblock %}
+
+{% block content %}
+<section class="editor-section">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      {% icon 'chevron-right' %}
+      <a href="{% url 'dashboard_skills' %}">My skills</a>
+      {% icon 'chevron-right' %}
+      <span aria-current="page">{% if mode == 'edit' %}Edit skill{% else %}Share a skill{% endif %}</span>
+    </nav>
+
+    <div class="editor-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> {% if mode == 'edit' %}Tune your listing{% else %}Share what you know{% endif %}</p>
+        <h1 class="editor-title">{% if mode == 'edit' %}Edit “{{ skill.title }}”{% else %}Put a skill on the board.{% endif %}</h1>
+        <p class="editor-lede">{% if mode == 'edit' %}Update the details learners see. Your existing booking requests stay right where they are.{% else %}You do not need a certificate or a polished lesson plan. Describe honestly what you can show someone and how you like to teach.{% endif %}</p>
+      </div>
+      {% if mode == 'edit' %}
+        <div class="editor-head-actions">
+          <a class="btn btn-outline" href="{{ skill.get_absolute_url }}">{% icon 'eye' %} View listing</a>
+          <a class="btn btn-ghost" href="{% url 'dashboard_skills' %}">Back to my skills</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="editor-grid">
+      <div class="editor-card">
+        <form method="post" class="editor-form" data-skill-form novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="form-alert" role="alert">
+              {% icon 'alert-circle' %}
+              <div>
+                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          <fieldset class="form-section">
+            <legend class="form-section-title"><span class="form-section-num">1</span> The basics</legend>
+            {% include "partials/form_field.html" with field=form.title %}
+            <div class="form-row">
+              {% include "partials/form_field.html" with field=form.category %}
+              {% include "partials/form_field.html" with field=form.level %}
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend class="form-section-title"><span class="form-section-num">2</span> How you'll meet</legend>
+            <div class="form-row form-row-3">
+              {% include "partials/form_field.html" with field=form.mode %}
+              {% include "partials/form_field.html" with field=form.duration_minutes %}
+              {% include "partials/form_field.html" with field=form.availability %}
+            </div>
+            <div class="form-field location-field" data-location-field>
+              <label class="form-label" for="{{ form.location.id_for_label }}">
+                {{ form.location.label }}
+                <span class="optional-tag" data-location-tag>Optional for online</span>
+              </label>
+              {{ form.location }}
+              <p class="mode-hint">{% icon 'info' %} <span data-location-hint>Add a place for in-person or hybrid sessions.</span></p>
+              {% if form.location.help_text %}<div class="form-help">{{ form.location.help_text }}</div>{% endif %}
+              {% for error in form.location.errors %}
+                <p class="form-error">{% icon 'alert-circle' %} <span>{{ error }}</span></p>
+              {% endfor %}
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend class="form-section-title"><span class="form-section-num">3</span> What you'll cover</legend>
+            {% include "partials/form_field.html" with field=form.description %}
+            <p class="char-counter" aria-live="polite"><span data-char-counter="skill-description-count">0</span> / 1500 characters</p>
+          </fieldset>
+
+          <fieldset class="form-section form-section-publish">
+            <legend class="form-section-title"><span class="form-section-num">4</span> Visibility</legend>
+            <div class="publish-toggle">
+              <div>
+                <label class="publish-label" for="{{ form.is_active.id_for_label }}">{{ form.is_active.label }}</label>
+                <p class="publish-help">{{ form.is_active.help_text }}</p>
+                {% for error in form.is_active.errors %}<p class="form-error">{% icon 'alert-circle' %} <span>{{ error }}</span></p>{% endfor %}
+              </div>
+              <label class="switch" aria-label="Publish this skill on the board">
+                {{ form.is_active }}
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="editor-actions">
+            <button type="submit" class="btn btn-primary btn-lg">
+              {% if mode == 'edit' %}{% icon 'check' %} Save changes{% else %}{% icon 'send' %} Publish my skill{% endif %}
+            </button>
+            <a class="btn btn-ghost btn-lg" href="{% if mode == 'edit' %}{% url 'dashboard_skills' %}{% else %}{% url 'skills' %}{% endif %}">Cancel</a>
+          </div>
+        </form>
+      </div>
+
+      <aside class="editor-aside">
+        <div class="tips-card">
+          <span class="tips-card-icon" aria-hidden="true">{% icon 'lightbulb' %}</span>
+          <h2>What makes a listing easy to say yes to</h2>
+          <ul class="tips-list">
+            <li>
+              <strong>Name the outcome.</strong>
+              <p>“Leave with one tidy monthly summary” beats “Learn Excel.”</p>
+            </li>
+            <li>
+              <strong>Be honest about the level.</strong>
+              <p>Beginner friendly is a feature, not a weakness. Say what people should already know.</p>
+            </li>
+            <li>
+              <strong>Make the practical bits clear.</strong>
+              <p>Give a realistic session length, the time window you are usually free, and a real meeting place.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="editor-note">
+          <h2>What happens after you publish?</h2>
+          <ol class="editor-note-steps">
+            <li><span>1</span> Your skill appears on the public board.</li>
+            <li><span>2</span> Learners send requests with a date, time and goal.</li>
+            <li><span>3</span> You accept or decline from your dashboard.</li>
+          </ol>
+          <p class="editor-note-foot">You stay in control: edit, pause or delete the skill whenever you need to.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}SkillBridge — Share what you know. Learn what you don't.{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-in"><span class="eyebrow-dot"></span> Peer-to-peer skill sharing</p>
+      <h1 class="hero-title hero-in">Everyone knows something <span class="marker marker-lime">worth passing on.</span></h1>
+      <p class="hero-lede hero-in">SkillBridge connects people who love to teach with people ready to learn. Post a skill, request a session, and swap know-how — without gatekeeping or long courses.</p>
+      <div class="hero-actions hero-in">
+        <a class="btn btn-primary btn-lg" href="{% url 'skills' %}">Find a skill to learn {% icon 'arrow-right' %}</a>
+        <a class="btn btn-outline btn-lg" href="{% url 'add_skill' %}">{% icon 'plus' %} Share what you know</a>
+      </div>
+      <ul class="hero-points hero-in" aria-label="SkillBridge benefits">
+        <li>{% icon 'check-circle' %} Free to join</li>
+        <li>{% icon 'check-circle' %} Learn at your pace</li>
+        <li>{% icon 'check-circle' %} Real people, real skills</li>
+      </ul>
+    </div>
+
+    <div class="hero-stage" aria-label="Examples of skills shared on SkillBridge">
+      <svg class="hero-bridge-art" viewBox="0 0 560 520" aria-hidden="true" focusable="false">
+        <path class="hero-bridge-dash" d="M70 430C120 130 390 50 505 300" />
+        <path class="hero-bridge-solid" d="M40 405C90 280 170 235 255 230" />
+        <circle cx="70" cy="430" r="10" class="hero-bridge-node hero-bridge-node-a" />
+        <circle cx="505" cy="300" r="10" class="hero-bridge-node hero-bridge-node-b" />
+        <path class="hero-bridge-spark" d="m438 86 8 22 22 8-22 8-8 22-8-22-22-8 22-8 8-22Z" />
+        <path class="hero-bridge-spark hero-bridge-spark-sm" d="m482 150 4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11Z" />
+      </svg>
+
+      {% if featured_skills|length >= 2 %}
+        {% with teach_skill=featured_skills.0 learn_skill=featured_skills.1 %}
+          <article class="swap-card swap-card-teach">
+            <div class="swap-card-head">
+              <span class="swap-role swap-role-teach">{% icon 'lightbulb' %} You could teach</span>
+              <span class="swap-mini-tag">{{ teach_skill.category.icon }} {{ teach_skill.category.name }}</span>
+            </div>
+            <h2 class="swap-card-title"><a href="{{ teach_skill.get_absolute_url }}">{{ teach_skill.title }}</a></h2>
+            <p class="swap-card-meta">{% icon 'clock' %} {{ teach_skill.duration_label }} · {{ teach_skill.get_mode_display }}</p>
+            <div class="swap-card-person">
+              <span class="avatar avatar-sm tone-{{ teach_skill.teacher.avatar_tone }}">{{ teach_skill.teacher.initials }}</span>
+              <span>With {{ teach_skill.teacher.display_name }}</span>
+            </div>
+          </article>
+
+          <article class="swap-card swap-card-learn">
+            <div class="swap-card-head">
+              <span class="swap-role swap-role-learn">{% icon 'graduation' %} You could learn</span>
+              <span class="swap-mini-tag">{{ learn_skill.category.icon }} {{ learn_skill.category.name }}</span>
+            </div>
+            <h2 class="swap-card-title"><a href="{{ learn_skill.get_absolute_url }}">{{ learn_skill.title }}</a></h2>
+            <p class="swap-card-meta">{% icon 'clock' %} {{ learn_skill.duration_label }} · {{ learn_skill.get_mode_display }}</p>
+            <div class="swap-card-person">
+              <span class="avatar avatar-sm tone-{{ learn_skill.teacher.avatar_tone }}">{{ learn_skill.teacher.initials }}</span>
+              <span>With {{ learn_skill.teacher.display_name }}</span>
+            </div>
+          </article>
+
+          <div class="swap-sticker">
+            <span class="swap-sticker-icon">{% icon 'check' %}</span>
+            <span>
+              <strong>Request accepted</strong>
+              <small>Next step: show up curious</small>
+            </span>
+          </div>
+
+          <div class="swap-people">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar avatar-sm tone-{{ teach_skill.teacher.avatar_tone }}">{{ teach_skill.teacher.initials }}</span>
+              <span class="avatar avatar-sm tone-{{ learn_skill.teacher.avatar_tone }}">{{ learn_skill.teacher.initials }}</span>
+              <span class="avatar avatar-sm avatar-more">+{{ stats.members }}</span>
+            </div>
+            <span>{{ stats.members }} member{{ stats.members|pluralize }} sharing know-how</span>
+          </div>
+        {% endwith %}
+      {% else %}
+        <article class="swap-card swap-card-teach">
+          <div class="swap-card-head">
+            <span class="swap-role swap-role-teach">{% icon 'lightbulb' %} You could teach</span>
+          </div>
+          <h2 class="swap-card-title">The first skill on the board could be yours.</h2>
+          <div class="swap-card-person">
+            <span class="avatar avatar-sm tone-lime">SB</span>
+            <span>Be the first to share</span>
+          </div>
+        </article>
+        <article class="swap-card swap-card-learn">
+          <div class="swap-card-head">
+            <span class="swap-role swap-role-learn">{% icon 'graduation' %} You could learn</span>
+          </div>
+          <h2 class="swap-card-title">Something you have always wanted to try.</h2>
+          <div class="swap-card-person">
+            <span class="avatar avatar-sm tone-cobalt">SB</span>
+            <span>Waiting for the right teacher</span>
+          </div>
+        </article>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="container">
+    <dl class="stats-strip" aria-label="SkillBridge at a glance">
+      <div class="stat">
+        <dt>Skills on the board</dt>
+        <dd>{{ stats.skills }}</dd>
+      </div>
+      <div class="stat">
+        <dt>Teachers sharing</dt>
+        <dd>{{ stats.teachers }}</dd>
+      </div>
+      <div class="stat">
+        <dt>Members swapping know-how</dt>
+        <dd>{{ stats.members }}</dd>
+      </div>
+      <div class="stat">
+        <dt>Learning sessions completed</dt>
+        <dd>{{ stats.completed }}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section how-section" id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> How it works</p>
+        <h2 class="section-title">From “I wish I knew how” to “I can show you.”</h2>
+      </div>
+      <p class="section-lede">No long enrolment forms. No mysterious credit system. Just three clear steps between curiosity and a skill you can call your own.</p>
+    </div>
+
+    <ol class="steps-grid">
+      <li class="step-card step-card-a">
+        <span class="step-number">1</span>
+        <div class="step-icon">{% icon 'compass' %}</div>
+        <h3 class="step-title">Pick a skill that sparks something</h3>
+        <p>Browse the board, search by topic or teacher, and read exactly what a session covers before you commit.</p>
+        <a class="step-link" href="{% url 'skills' %}">Explore the board {% icon 'arrow-right' %}</a>
+      </li>
+      <li class="step-card step-card-b">
+        <span class="step-number">2</span>
+        <div class="step-icon">{% icon 'send' %}</div>
+        <h3 class="step-title">Send a clear learning request</h3>
+        <p>Choose a date and time that suits you, tell the teacher what you want to walk away with, and send it. They accept or decline from their dashboard.</p>
+        <span class="step-footnote">{% icon 'message' %} Your goal helps the teacher prepare</span>
+      </li>
+      <li class="step-card step-card-c">
+        <span class="step-number">3</span>
+        <div class="step-icon">{% icon 'swap' %}</div>
+        <h3 class="step-title">Meet, learn, then pass it on</h3>
+        <p>Meet online or in person, practise together, and mark the session complete. Then post something you know so the chain keeps going.</p>
+        <a class="step-link" href="{% url 'add_skill' %}">Share a skill back {% icon 'arrow-right' %}</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section featured-section">
+  <div class="container">
+    <div class="section-head section-head-inline">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Fresh on the board</p>
+        <h2 class="section-title">Someone near you could teach this on Saturday.</h2>
+      </div>
+      <a class="btn btn-outline" href="{% url 'skills' %}">See all skills {% icon 'arrow-right' %}</a>
+    </div>
+
+    {% if featured_skills %}
+      <div class="skill-grid">
+        {% for skill in featured_skills %}
+          {% include "partials/skill_card.html" with skill=skill %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-art" aria-hidden="true">
+          <span class="empty-node empty-node-a"></span>
+          <span class="empty-node empty-node-b"></span>
+          <svg viewBox="0 0 48 36"><path d="M7 26C12 9 30 4 41 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 6"/></svg>
+        </div>
+        <h3 class="empty-title">The board is waiting for its first skill</h3>
+        <p class="empty-text">Know something someone else would love to learn? You could be the first teacher here.</p>
+        <div class="empty-actions">
+          <a class="btn btn-primary" href="{% url 'add_skill' %}">{% icon 'plus' %} Share the first skill</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section categories-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Browse by category</p>
+        <h2 class="section-title">Find your lane. Or wander across a few.</h2>
+      </div>
+      <p class="section-lede">From Python to pico de gallo, the most interesting swaps happen where subjects overlap. Start with a category and see where it leads.</p>
+    </div>
+
+    <div class="category-grid">
+      {% for category in categories|slice:":6" %}
+        <a class="category-card tone-{{ category.tone }}" href="{% url 'skills' %}?category={{ category.slug }}">
+          <span class="category-icon" aria-hidden="true">{{ category.icon }}</span>
+          <span class="category-copy">
+            <span class="category-name">{{ category.name }}</span>
+            <span class="category-desc">{{ category.description }}</span>
+            <span class="category-count">{{ category.public_skill_count }} skill{{ category.public_skill_count|pluralize }} on the board</span>
+          </span>
+          <span class="category-arrow" aria-hidden="true">{% icon 'arrow-up-right' %}</span>
+        </a>
+      {% empty %}
+        <p class="muted">Categories will appear here as soon as the board is set up.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section way-section">
+  <div class="container way-grid">
+    <div class="way-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> The SkillBridge way</p>
+      <h2 class="section-title">Knowledge shouldn't sit still.</h2>
+      <p class="way-lede">Every skill you have came from someone else — a parent, a colleague, a patient friend, a very specific internet video. SkillBridge is a place to keep that chain going.</p>
+      <ul class="way-list">
+        <li>
+          <span class="way-icon tone-lime">{% icon 'lightbulb' %}</span>
+          <div>
+            <h3>You don't need a teaching degree</h3>
+            <p>Real experience counts. If you can do something well enough to show someone else, you can teach it here.</p>
+          </div>
+        </li>
+        <li>
+          <span class="way-icon tone-cobalt">{% icon 'swap' %}</span>
+          <div>
+            <h3>Every member can teach and learn</h3>
+            <p>Your role just shapes your dashboard. There are no premium tiers, credit systems or awkward paywalls to decode.</p>
+          </div>
+        </li>
+        <li>
+          <span class="way-icon tone-lilac">{% icon 'sparkles' %}</span>
+          <div>
+            <h3>Beginners are the whole point</h3>
+            <p>You don't have to know it all. Start where you are, ask honest questions, and share what you have figured out.</p>
+          </div>
+        </li>
+      </ul>
+      <a class="text-link text-link-lg" href="{% url 'about' %}">Read more about why we built SkillBridge {% icon 'arrow-right' %}</a>
+    </div>
+
+    <aside class="swap-note-wrap" aria-label="Example skill swap note">
+      <div class="swap-note">
+        <div class="swap-note-head">
+          <span class="swap-note-kicker">Swap note</span>
+          <span class="swap-note-pin" aria-hidden="true"></span>
+        </div>
+        <div class="swap-note-body">
+          <p class="swap-note-label">I can show you</p>
+          <p class="swap-note-skill">Spreadsheets that actually save you time</p>
+          <div class="swap-note-rule" aria-hidden="true">{% icon 'swap' %}</div>
+          <p class="swap-note-label">I'd love to learn</p>
+          <p class="swap-note-skill">How to paint a postcard in watercolour</p>
+          <div class="swap-note-when">
+            <span>{% icon 'calendar' %} Saturday, 10:00</span>
+            <span>{% icon 'map-pin' %} Karura Forest Café</span>
+          </div>
+        </div>
+        <div class="swap-note-foot">
+          <span class="swap-note-sign">See you there!</span>
+          <span class="deal-stamp" aria-hidden="true">Deal!</span>
+        </div>
+      </div>
+      <p class="swap-note-caption">One note. Two people. A new skill each.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-band">
+      <svg class="cta-band-art" viewBox="0 0 420 260" aria-hidden="true" focusable="false">
+        <path d="M20 230C80 40 300 10 400 140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+        <circle cx="20" cy="230" r="14" class="cta-node-a" />
+        <circle cx="400" cy="140" r="14" class="cta-node-b" />
+      </svg>
+      <div class="cta-copy">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Your turn</p>
+        <h2>Got a skill up your sleeve?</h2>
+        <p>Turn what you know into a session someone is already looking for. It takes about two minutes to post.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-lime btn-lg" href="{% url 'add_skill' %}">{% icon 'plus' %} Share a skill</a>
+        <a class="btn btn-ghost-light btn-lg" href="{% url 'register' %}">Create an account</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

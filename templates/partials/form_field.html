@@ -1,0 +1,30 @@
+{% load skillbridge_tags %}
+<div class="form-field{% if field.errors %} has-error{% endif %}{% if field.field.widget.input_type == 'checkbox' %} form-field-check{% endif %}{% if field.name == 'role' %} form-field-role{% endif %}">
+  {% if field.field.widget.input_type == 'checkbox' %}
+    <label class="checkbox-label" for="{{ field.id_for_label }}">
+      {{ field }}
+      <span>{{ field.label }}</span>
+    </label>
+  {% else %}
+    <label class="form-label" for="{{ field.id_for_label }}">
+      {{ field.label }}
+      {% if not field.field.required %}<span class="optional-tag">Optional</span>{% endif %}
+    </label>
+    {% if field.field.widget.input_type == 'password' %}
+      <div class="password-wrap">
+        {{ field }}
+        <button type="button" class="password-toggle" data-toggle-password="{{ field.id_for_label }}" aria-label="Show password">Show</button>
+      </div>
+    {% else %}
+      {{ field }}
+    {% endif %}
+  {% endif %}
+
+  {% if field.help_text %}
+    <div class="form-help">{{ field.help_text|safe }}</div>
+  {% endif %}
+
+  {% for error in field.errors %}
+    <p class="form-error">{% icon 'alert-circle' %} <span>{{ error }}</span></p>
+  {% endfor %}
+</div>

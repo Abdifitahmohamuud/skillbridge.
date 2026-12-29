@@ -1,0 +1,101 @@
+{% load skillbridge_tags %}
+{% with url_name=request.resolver_match.url_name %}
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="{% url 'home' %}" aria-label="SkillBridge — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 36" focusable="false">
+          <path d="M7 26C12 9 30 4 41 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 6"/>
+          <circle cx="7" cy="26" r="5.4" fill="#D9FF57" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="41" cy="16" r="5.4" fill="#2447F5" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="41" cy="16" r="1.7" fill="#FCFCF7"/>
+        </svg>
+      </span>
+      <span class="brand-word">skillbridge<span class="brand-dot">.</span></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a class="nav-link {% if url_name == 'skills' or url_name == 'skill_detail' or url_name == 'book_skill' %}is-active{% endif %}" href="{% url 'skills' %}">Explore skills</a>
+      <a class="nav-link {% if url_name == 'about' %}is-active{% endif %}" href="{% url 'about' %}">About</a>
+      {% if user.is_authenticated %}
+        <a class="nav-link {% if url_name == 'dashboard' or url_name == 'dashboard_skills' or url_name == 'profile' %}is-active{% endif %}" href="{% url 'dashboard' %}">
+          Dashboard
+          {% if pending_requests_count %}<span class="nav-badge" aria-label="{{ pending_requests_count }} pending request{{ pending_requests_count|pluralize }}">{{ pending_requests_count }}</span>{% endif %}
+        </a>
+      {% endif %}
+    </nav>
+
+    <div class="header-actions">
+      {% if user.is_authenticated %}
+        <a class="btn btn-primary btn-sm header-cta" href="{% url 'add_skill' %}">{% icon 'plus' %} Share a skill</a>
+        <details class="user-menu" data-user-menu>
+          <summary class="user-menu-trigger" aria-label="Account menu for {{ user.display_name }}">
+            <span class="avatar avatar-sm tone-{{ user.avatar_tone }}">{{ user.initials }}</span>
+            <span class="user-menu-name">{{ user.first_name|default:user.username }}</span>
+            {% icon 'chevron-down' 'icon icon-xs' %}
+          </summary>
+          <div class="user-menu-panel">
+            <div class="user-menu-head">
+              <span class="avatar avatar-md tone-{{ user.avatar_tone }}">{{ user.initials }}</span>
+              <div>
+                <p class="user-menu-fullname">{{ user.display_name }}</p>
+                <p class="user-menu-handle">@{{ user.username }}</p>
+              </div>
+            </div>
+            <div class="user-menu-links">
+              <a href="{% url 'dashboard' %}">{% icon 'dashboard' %} Dashboard</a>
+              <a href="{% url 'dashboard_skills' %}">{% icon 'book-open' %} My skills</a>
+              <a href="{% url 'profile' %}">{% icon 'user' %} Edit profile</a>
+              <a href="{% url 'add_skill' %}">{% icon 'plus' %} Share a skill</a>
+            </div>
+            <form method="post" action="{% url 'logout' %}" class="user-menu-logout">
+              {% csrf_token %}
+              <button type="submit" class="menu-button">{% icon 'log-out' %} Log out</button>
+            </form>
+          </div>
+        </details>
+      {% else %}
+        <a class="nav-link login-link" href="{% url 'login' %}{% if url_name != 'login' and url_name != 'register' and url_name != 'home' and url_name != 'about' and url_name != 'skills' %}?next={{ request.path|urlencode }}{% endif %}">Log in</a>
+        <a class="btn btn-primary btn-sm header-cta" href="{% url 'register' %}">Join SkillBridge {% icon 'arrow-right' %}</a>
+      {% endif %}
+
+      <details class="mobile-menu" data-mobile-menu>
+        <summary class="mobile-toggle" aria-label="Open navigation menu">
+          <span class="mobile-open">{% icon 'menu' %}</span>
+          <span class="mobile-close">{% icon 'close' %}</span>
+        </summary>
+        <div class="mobile-panel">
+          <nav class="mobile-nav" aria-label="Mobile navigation">
+            <a class="mobile-link {% if url_name == 'skills' or url_name == 'skill_detail' or url_name == 'book_skill' %}is-active{% endif %}" href="{% url 'skills' %}">Explore skills {% icon 'arrow-up-right' %}</a>
+            <a class="mobile-link {% if url_name == 'about' %}is-active{% endif %}" href="{% url 'about' %}">About SkillBridge {% icon 'arrow-up-right' %}</a>
+            {% if user.is_authenticated %}
+              <a class="mobile-link {% if url_name == 'dashboard' %}is-active{% endif %}" href="{% url 'dashboard' %}">Dashboard {% if pending_requests_count %}<span class="nav-badge">{{ pending_requests_count }}</span>{% endif %}</a>
+              <a class="mobile-link" href="{% url 'dashboard_skills' %}">My skills</a>
+              <a class="mobile-link" href="{% url 'profile' %}">Edit profile</a>
+            {% endif %}
+          </nav>
+          <div class="mobile-account">
+            {% if user.is_authenticated %}
+              <div class="mobile-user">
+                <span class="avatar avatar-sm tone-{{ user.avatar_tone }}">{{ user.initials }}</span>
+                <div>
+                  <p class="mobile-user-name">{{ user.display_name }}</p>
+                  <p class="mobile-user-handle">@{{ user.username }}</p>
+                </div>
+              </div>
+              <a class="btn btn-primary btn-block" href="{% url 'add_skill' %}">{% icon 'plus' %} Share a skill</a>
+              <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-ghost btn-block">{% icon 'log-out' %} Log out</button>
+              </form>
+            {% else %}
+              <a class="btn btn-primary btn-block" href="{% url 'register' %}">Join SkillBridge {% icon 'arrow-right' %}</a>
+              <a class="btn btn-ghost btn-block" href="{% url 'login' %}">Log in</a>
+            {% endif %}
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+{% endwith %}

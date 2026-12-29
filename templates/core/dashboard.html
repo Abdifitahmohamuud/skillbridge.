@@ -1,0 +1,335 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}Your dashboard · SkillBridge{% endblock %}
+{% block meta_description %}Manage your skills, answer learning requests, track upcoming sessions and see what you have completed on SkillBridge.{% endblock %}
+{% block body_class %}page-dashboard{% endblock %}
+
+{% block content %}
+<section class="dash-section">
+  <div class="container">
+    <header class="dash-head">
+      <div class="dash-head-main">
+        <span class="avatar avatar-xl tone-{{ user.avatar_tone }}">{{ user.initials }}</span>
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Your dashboard</p>
+          <h1 class="dash-title">Welcome back, {{ user.first_name|default:user.username }}.</h1>
+          <p class="dash-lede">{{ user.get_role_display }}{% if user.location %} <span class="byline-sep">·</span> {{ user.location }}{% endif %} <span class="byline-sep">·</span> Here is what is moving between you and the community.</p>
+        </div>
+      </div>
+      <div class="dash-head-actions">
+        <a class="btn btn-primary" href="{% url 'add_skill' %}">{% icon 'plus' %} Share a skill</a>
+        <a class="btn btn-outline" href="{% url 'profile' %}">{% icon 'edit' %} Edit profile</a>
+      </div>
+    </header>
+
+    <dl class="dash-stats" aria-label="Your SkillBridge summary">
+      <div class="dash-stat dash-stat-cobalt">
+        <dt>Published skills</dt>
+        <dd class="dash-stat-number">{{ stats.active_skills }}</dd>
+        <dd class="dash-stat-sub">{{ stats.total_skills }} total · <a href="{% url 'dashboard_skills' %}">Manage</a></dd>
+        <span class="dash-stat-icon" aria-hidden="true">{% icon 'book-open' %}</span>
+      </div>
+      <div class="dash-stat">
+        <dt>Requests to review</dt>
+        <dd class="dash-stat-number">{{ stats.pending_received }}</dd>
+        <dd class="dash-stat-sub">{% if stats.pending_received %}Waiting for your answer{% else %}Your inbox is clear{% endif %}</dd>
+        <span class="dash-stat-icon tone-coral" aria-hidden="true">{% icon 'message' %}</span>
+      </div>
+      <div class="dash-stat">
+        <dt>Upcoming sessions</dt>
+        <dd class="dash-stat-number">{{ stats.upcoming }}</dd>
+        <dd class="dash-stat-sub">Accepted and still ahead</dd>
+        <span class="dash-stat-icon tone-sky" aria-hidden="true">{% icon 'calendar' %}</span>
+      </div>
+      <div class="dash-stat">
+        <dt>Sessions completed</dt>
+        <dd class="dash-stat-number">{{ stats.completed }}</dd>
+        <dd class="dash-stat-sub">Teaching and learning combined</dd>
+        <span class="dash-stat-icon tone-lime" aria-hidden="true">{% icon 'check-circle' %}</span>
+      </div>
+    </dl>
+
+    <div class="dash-grid">
+      <div class="dash-main">
+        <section class="dash-panel" id="requests" aria-labelledby="requests-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="requests-title">Requests for you {% if pending_received %}<span class="count-pill count-pill-hot">{{ pending_received|length }}</span>{% endif %}</h2>
+              <p class="panel-sub">Learners asking to learn one of your skills. Answer with a clear yes or no.</p>
+            </div>
+            <a class="text-link" href="{% url 'dashboard_skills' %}">Manage skills {% icon 'arrow-right' %}</a>
+          </div>
+
+          {% if pending_received %}
+            <div class="request-list">
+              {% for booking in pending_received %}
+                <article class="request-card request-card-pending">
+                  <div class="request-head">
+                    <div class="person-line">
+                      <span class="avatar avatar-md tone-{{ booking.learner.avatar_tone }}">{{ booking.learner.initials }}</span>
+                      <div>
+                        <p class="person-name">{{ booking.learner.display_name }} <span class="person-handle">@{{ booking.learner.username }}</span></p>
+                        <p class="request-skill">wants to learn <a href="{{ booking.skill.get_absolute_url }}">{{ booking.skill.title }}</a></p>
+                      </div>
+                    </div>
+                    <span class="status-pill" data-status="{{ booking.status }}">{{ booking.get_status_display }}</span>
+                  </div>
+
+                  <div class="slot-row">
+                    <span class="slot-chip">{% icon 'calendar' %} {{ booking.preferred_date|date:"D, M j, Y" }}</span>
+                    <span class="slot-chip">{% icon 'clock' %} {{ booking.preferred_time|time:"H:i" }}</span>
+                    <span class="slot-chip">{% if booking.skill.mode == 'online' %}{% icon 'monitor' %}{% elif booking.skill.mode == 'in_person' %}{% icon 'map-pin' %}{% else %}{% icon 'globe' %}{% endif %} {{ booking.skill.get_mode_display }}</span>
+                    <span class="slot-chip">{% icon 'clock' %} {{ booking.skill.duration_label }}</span>
+                  </div>
+
+                  <blockquote class="request-message">{{ booking.message }}</blockquote>
+
+                  <div class="request-foot">
+                    <span class="request-time">Asked {{ booking.created_at|timesince }} ago</span>
+                    <div class="request-actions">
+                      <form method="post" action="{% url 'booking_action' booking.pk 'accept' %}" data-confirm="Accept {{ booking.learner.display_name }}’s request to learn “{{ booking.skill.title }}” on {{ booking.preferred_date|date:'D, M j' }} at {{ booking.preferred_time|time:'H:i' }}? It will move to your accepted sessions and {{ booking.learner.first_name }} will see it as confirmed." data-confirm-title="Accept this request?" data-confirm-button="Yes, accept request" data-confirm-tone="primary">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary">{% icon 'check' %} Accept</button>
+                      </form>
+                      <form method="post" action="{% url 'booking_action' booking.pk 'decline' %}" data-confirm="Decline {{ booking.learner.display_name }}’s request to learn “{{ booking.skill.title }}”? {{ booking.learner.first_name }} will see it as declined and the request will close." data-confirm-title="Decline this request?" data-confirm-button="Yes, decline it" data-confirm-tone="danger">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-ghost-danger">Decline</button>
+                      </form>
+                    </div>
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="empty-inline">
+              <span class="empty-inline-icon tone-lime" aria-hidden="true">{% icon 'check-circle' %}</span>
+              <div>
+                <strong>No requests waiting right now.</strong>
+                <p>When a learner asks to learn one of your skills, it will land here with their preferred time and goal.</p>
+              </div>
+            </div>
+          {% endif %}
+
+          {% if accepted_received %}
+            <div class="subpanel">
+              <div class="subpanel-head">
+                <h3>Accepted sessions you're teaching</h3>
+                <span class="count-pill">{{ accepted_received|length }}</span>
+              </div>
+              <div class="session-list">
+                {% for booking in accepted_received %}
+                  <article class="session-row">
+                    <div class="date-badge{% if booking.preferred_date < today %} date-badge-muted{% endif %}">
+                      <span class="date-badge-month">{{ booking.preferred_date|date:"M" }}</span>
+                      <span class="date-badge-day">{{ booking.preferred_date|date:"j" }}</span>
+                    </div>
+                    <div class="session-main">
+                      <p class="session-title"><a href="{{ booking.skill.get_absolute_url }}">{{ booking.skill.title }}</a></p>
+                      <p class="session-meta">with {{ booking.learner.display_name }} <span class="byline-sep">·</span> {{ booking.preferred_date|date:"D, M j" }} at {{ booking.preferred_time|time:"H:i" }} <span class="byline-sep">·</span> {{ booking.skill.duration_label }}</p>
+                      {% if booking.preferred_date < today %}
+                        <p class="session-overdue">{% icon 'info' %} This date has passed. Mark it complete if it happened, or arrange a new time with {{ booking.learner.first_name }}.</p>
+                      {% endif %}
+                      <details class="message-details">
+                        <summary>Read {{ booking.learner.first_name }}’s note</summary>
+                        <p>{{ booking.message }}</p>
+                      </details>
+                    </div>
+                    <div class="session-side">
+                      <span class="status-pill" data-status="accepted">Accepted</span>
+                      <form method="post" action="{% url 'booking_action' booking.pk 'complete' %}" data-confirm="Mark “{{ booking.skill.title }}” with {{ booking.learner.display_name }} as completed? This will count it as a finished session." data-confirm-title="Session completed?" data-confirm-button="Yes, mark completed" data-confirm-tone="primary">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-ink">{% icon 'check' %} Mark completed</button>
+                      </form>
+                    </div>
+                  </article>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if received_history %}
+            <details class="history-details">
+              <summary>Requests you've already answered <span class="count-pill">{{ received_history|length }}</span></summary>
+              <div class="history-list">
+                {% for booking in received_history %}
+                  <div class="history-row">
+                    <div>
+                      <p class="history-title"><a href="{{ booking.skill.get_absolute_url }}">{{ booking.skill.title }}</a></p>
+                      <p class="history-meta">{{ booking.learner.display_name }} <span class="byline-sep">·</span> {{ booking.preferred_date|date:"M j, Y" }} at {{ booking.preferred_time|time:"H:i" }}</p>
+                    </div>
+                    <span class="status-pill" data-status="{{ booking.status }}">{{ booking.get_status_display }}</span>
+                  </div>
+                {% endfor %}
+              </div>
+            </details>
+          {% endif %}
+        </section>
+
+        <section class="dash-panel" id="sent" aria-labelledby="sent-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="sent-title">Your learning requests {% if sent_open %}<span class="count-pill">{{ sent_open|length }}</span>{% endif %}</h2>
+              <p class="panel-sub">Lessons you have asked to join. You can cancel while a request is still open.</p>
+            </div>
+            <a class="text-link" href="{% url 'skills' %}">Find a skill {% icon 'arrow-right' %}</a>
+          </div>
+
+          {% if sent_open %}
+            <div class="request-list">
+              {% for booking in sent_open %}
+                <article class="request-card">
+                  <div class="request-head">
+                    <div class="person-line">
+                      <span class="avatar avatar-md tone-{{ booking.teacher.avatar_tone }}">{{ booking.teacher.initials }}</span>
+                      <div>
+                        <p class="person-name">{{ booking.teacher.display_name }} <span class="person-handle">@{{ booking.teacher.username }}</span></p>
+                        <p class="request-skill">you asked to learn <a href="{{ booking.skill.get_absolute_url }}">{{ booking.skill.title }}</a></p>
+                      </div>
+                    </div>
+                    <span class="status-pill" data-status="{{ booking.status }}">{{ booking.get_status_display }}</span>
+                  </div>
+
+                  <div class="slot-row">
+                    <span class="slot-chip">{% icon 'calendar' %} {{ booking.preferred_date|date:"D, M j, Y" }}</span>
+                    <span class="slot-chip">{% icon 'clock' %} {{ booking.preferred_time|time:"H:i" }}</span>
+                    <span class="slot-chip">{% if booking.skill.mode == 'online' %}{% icon 'monitor' %}{% elif booking.skill.mode == 'in_person' %}{% icon 'map-pin' %}{% else %}{% icon 'globe' %}{% endif %} {{ booking.skill.get_mode_display }}</span>
+                    <span class="slot-chip">{% icon 'clock' %} {{ booking.skill.duration_label }}</span>
+                  </div>
+
+                  <blockquote class="request-message">{{ booking.message }}</blockquote>
+
+                  {% if booking.status == 'accepted' %}
+                    <p class="request-status-note request-status-note-good">{% icon 'check-circle' %} Accepted by {{ booking.teacher.first_name }}. {% if booking.preferred_date < today %}This date has passed — check in with {{ booking.teacher.first_name }} or cancel below.{% else %}It's on your calendar. Show up curious!{% endif %}</p>
+                  {% else %}
+                    <p class="request-status-note">{% icon 'clock' %} Waiting for {{ booking.teacher.first_name }} to reply. You can cancel any time before they do.</p>
+                  {% endif %}
+
+                  <div class="request-foot">
+                    <span class="request-time">Sent {{ booking.created_at|timesince }} ago</span>
+                    <div class="request-actions">
+                      <form method="post" action="{% url 'booking_action' booking.pk 'cancel' %}" data-confirm="Cancel your request to learn “{{ booking.skill.title }}” with {{ booking.teacher.display_name }}?{% if booking.status == 'accepted' %} They will see it as cancelled.{% endif %}" data-confirm-title="Cancel this request?" data-confirm-button="Yes, cancel request" data-confirm-tone="danger">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-ghost-danger">{% icon 'close' %} Cancel request</button>
+                      </form>
+                    </div>
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="empty-inline">
+              <span class="empty-inline-icon tone-cobalt" aria-hidden="true">{% icon 'compass' %}</span>
+              <div>
+                <strong>You haven't asked to learn anything yet.</strong>
+                <p>Browse the board, find a skill that sparks something, and send your first request.</p>
+              </div>
+              <a class="btn btn-primary" href="{% url 'skills' %}">Browse skills {% icon 'arrow-right' %}</a>
+            </div>
+          {% endif %}
+
+          {% if sent_history %}
+            <details class="history-details">
+              <summary>Your past learning requests <span class="count-pill">{{ sent_history|length }}</span></summary>
+              <div class="history-list">
+                {% for booking in sent_history %}
+                  <div class="history-row">
+                    <div>
+                      <p class="history-title"><a href="{{ booking.skill.get_absolute_url }}">{{ booking.skill.title }}</a></p>
+                      <p class="history-meta">with {{ booking.teacher.display_name }} <span class="byline-sep">·</span> {{ booking.preferred_date|date:"M j, Y" }} at {{ booking.preferred_time|time:"H:i" }}</p>
+                    </div>
+                    <span class="status-pill" data-status="{{ booking.status }}">{{ booking.get_status_display }}</span>
+                  </div>
+                {% endfor %}
+              </div>
+            </details>
+          {% endif %}
+        </section>
+      </div>
+
+      <aside class="dash-side" aria-label="Sessions, skills and profile">
+        <section class="nextup-card" id="sessions" aria-labelledby="nextup-title">
+          <div class="nextup-head">
+            <div>
+              <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Next up</p>
+              <h2 id="nextup-title">On your calendar</h2>
+            </div>
+            <span class="nextup-icon" aria-hidden="true">{% icon 'calendar' %}</span>
+          </div>
+          {% if upcoming %}
+            <ul class="nextup-list">
+              {% for item in upcoming %}
+                {% with b=item.booking %}
+                  <li class="nextup-item">
+                    <div class="nextup-date">
+                      <span>{{ b.preferred_date|date:"M" }}</span>
+                      <strong>{{ b.preferred_date|date:"j" }}</strong>
+                    </div>
+                    <div class="nextup-copy">
+                      <span class="nextup-role {% if item.role == 'teaching' %}is-teaching{% else %}is-learning{% endif %}">{% if item.role == 'teaching' %}You're teaching{% else %}You're learning{% endif %}</span>
+                      <p class="nextup-title">{{ b.skill.title }}</p>
+                      <p class="nextup-meta">{% if item.role == 'teaching' %}with {{ b.learner.display_name }}{% else %}with {{ b.teacher.display_name }}{% endif %} <span class="byline-sep">·</span> {{ b.preferred_time|time:"H:i" }}</p>
+                    </div>
+                  </li>
+                {% endwith %}
+              {% endfor %}
+            </ul>
+          {% else %}
+            <div class="nextup-empty">
+              {% icon 'calendar' %}
+              <p><strong>Nothing scheduled yet.</strong></p>
+              <p>Accepted sessions will appear here with their date and time.</p>
+            </div>
+          {% endif %}
+        </section>
+
+        <section class="side-card" id="skills-preview" aria-labelledby="skills-preview-title">
+          <div class="side-card-head">
+            <h2 id="skills-preview-title">Your skills</h2>
+            <a class="text-link" href="{% url 'dashboard_skills' %}">Manage all {% icon 'arrow-right' %}</a>
+          </div>
+          {% if my_skills %}
+            <ul class="mini-skill-list">
+              {% for skill in my_skills|slice:":3" %}
+                <li>
+                  <div>
+                    <a href="{{ skill.get_absolute_url }}">{{ skill.title }}</a>
+                    <span>{% if skill.is_active %}Published{% else %}Paused{% endif %} <span class="byline-sep">·</span> {{ skill.total_bookings }} request{{ skill.total_bookings|pluralize }}{% if skill.pending_bookings %} <span class="byline-sep">·</span> <b>{{ skill.pending_bookings }} pending</b>{% endif %}</span>
+                  </div>
+                  <span class="mini-skill-dot{% if skill.is_active %} is-live{% endif %}" title="{% if skill.is_active %}Published{% else %}Paused{% endif %}" aria-label="{% if skill.is_active %}Published{% else %}Paused{% endif %}"></span>
+                </li>
+              {% endfor %}
+            </ul>
+            <a class="btn btn-primary btn-block" href="{% url 'add_skill' %}">{% icon 'plus' %} Share another skill</a>
+          {% else %}
+            <div class="empty-mini">
+              <p>You haven't shared a skill yet. What could you show someone in an hour?</p>
+              <a class="btn btn-primary btn-block" href="{% url 'add_skill' %}">{% icon 'plus' %} Share your first skill</a>
+            </div>
+          {% endif %}
+        </section>
+
+        <section class="side-card profile-mini" aria-labelledby="profile-mini-title">
+          <div class="profile-mini-head">
+            <span class="avatar avatar-md tone-{{ user.avatar_tone }}">{{ user.initials }}</span>
+            <div>
+              <strong id="profile-mini-title">{{ user.display_name }}</strong>
+              <span>@{{ user.username }}</span>
+            </div>
+          </div>
+          <dl class="profile-mini-facts">
+            <div><dt>Role</dt><dd>{{ user.get_role_display }}</dd></div>
+            <div><dt>Location</dt><dd>{{ user.location|default:"Not added yet" }}</dd></div>
+          </dl>
+          {% if user.bio %}
+            <p class="profile-mini-bio">{{ user.bio|truncatewords:24 }}</p>
+          {% else %}
+            <p class="profile-mini-prompt">Add a short bio so learners know who they are learning from.</p>
+          {% endif %}
+          <a class="btn btn-outline btn-sm btn-block" href="{% url 'profile' %}">{% icon 'edit' %} Edit profile</a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

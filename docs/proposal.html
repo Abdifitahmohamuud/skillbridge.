@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkillBridge — Project Proposal</title>
+<style>
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../static/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../static/fonts/dm-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@page { size: A4; margin: 14mm 14mm 15mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  font-size: 9.7pt;
+  line-height: 1.5;
+  color: #1d2435;
+  margin: 0;
+}
+h1 {
+  font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font-size: 25pt;
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: #111827;
+  margin: 0 0 2mm;
+}
+h1 + p {
+  font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font-size: 12.5pt;
+  font-weight: 500;
+  color: #2447F5;
+  margin: 0 0 4mm;
+  padding-bottom: 4mm;
+  border-bottom: 2.5px solid #111827;
+}
+h2 {
+  font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 700;
+  color: #2447F5;
+  margin: 7mm 0 2.6mm;
+  padding-bottom: 1.4mm;
+  border-bottom: 1.6px solid #111827;
+  break-after: avoid;
+}
+h3 {
+  font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font-size: 11.4pt;
+  font-weight: 650;
+  color: #111827;
+  margin: 5mm 0 1.6mm;
+  break-after: avoid;
+}
+p { margin: 0 0 2.6mm; orphans: 3; widows: 3; }
+a { color: #2447F5; text-decoration: none; }
+strong { color: #111827; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2mm 0 4.2mm;
+  font-size: 8.7pt;
+  line-height: 1.4;
+}
+thead { display: table-header-group; }
+table thead:has(th:empty) { display: none; }
+th {
+  background: #111827;
+  color: #fff;
+  text-align: left;
+  padding: 2mm 2.2mm;
+  font-weight: 600;
+  border: 1px solid #111827;
+}
+td {
+  border: 1px solid #d7deef;
+  padding: 1.8mm 2.2mm;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f4f7ff; }
+tr { break-inside: avoid; }
+blockquote {
+  margin: 3mm 0 4.5mm;
+  padding: 3.2mm 4.2mm;
+  background: #EEF3FF;
+  border-left: 3.5px solid #2447F5;
+  border-radius: 0 6px 6px 0;
+  font-size: 9.3pt;
+}
+blockquote p { margin: 0; }
+blockquote strong { color: #2447F5; }
+code {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 8.6pt;
+  background: #e9efff;
+  color: #172554;
+  padding: 0.2mm 1.1mm;
+  border-radius: 2.5px;
+}
+pre {
+  background: #111827;
+  color: #EEF3FF;
+  padding: 3.2mm 4mm;
+  border-radius: 6px;
+  font-size: 8.2pt;
+  line-height: 1.45;
+  break-inside: avoid;
+  white-space: pre-wrap;
+  margin: 2mm 0 4mm;
+}
+pre code { background: none; color: inherit; padding: 0; font-size: 8.2pt; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.6mm; }
+li { margin-bottom: 1.1mm; }
+hr { border: 0; border-top: 1.5px solid #cbb8ff; margin: 5mm 0; }
+.page-break { break-before: page; height: 0; }
+.shot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.6mm 5mm;
+  margin-top: 1mm;
+  break-inside: avoid;
+}
+figure { margin: 0; break-inside: avoid; text-align: center; }
+figure img {
+  width: 100%;
+  height: 50mm;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid #c7d1ec;
+  border-radius: 5px;
+  background: #fff;
+  display: block;
+}
+figure.fit img { object-fit: contain; background: #eef3ff; }
+.shots-mobile figure img { height: 86mm; }
+.shots-mobile figure.fit img { object-fit: contain; background: #eef3ff; }
+.shots-mobile figure.fit.wide img { height: 60mm; }
+.shots-mobile { align-items: start; }
+figure figcaption {
+  font-size: 7.9pt;
+  line-height: 1.35;
+  color: #455066;
+  margin-top: 1.4mm;
+  text-align: left;
+}
+figure figcaption b { color: #2447F5; }
+</style>
+</head>
+<body>
+<h1 id="skillbridge-project-proposal">SkillBridge — Project Proposal</h1>
+<p><strong>A web-based skill-sharing and knowledge-exchange platform</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Course / unit</strong></td>
+<td><code>[Course code and title]</code></td>
+</tr>
+<tr>
+<td><strong>Lecturer</strong></td>
+<td><code>[Lecturer name]</code></td>
+</tr>
+<tr>
+<td><strong>Group members</strong></td>
+<td><code>[Member 1 — Full name, Registration number]</code><br><code>[Member 2 — Full name, Registration number]</code><br><code>[Member 3 — Full name, Registration number]</code><br><code>[Member 4 — Full name, Registration number]</code></td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>December 2026</td>
+</tr>
+<tr>
+<td><strong>Proposed stack</strong></td>
+<td>HTML, CSS, JavaScript, Python, Django, PostgreSQL</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note before submission:</strong> group member names and registration numbers were not supplied when this document was prepared, so they appear as placeholders above. Replace them before submitting. This proposal documents the plan for SkillBridge; it does not claim that the proposal was approved by the lecturer before development.</p>
+</blockquote>
+<hr>
+<h2 id="1-proposed-title">1. Proposed Title</h2>
+<p><strong>SkillBridge: A Web-Based Skill-Sharing and Knowledge-Exchange Platform</strong></p>
+<h2 id="2-problem-statement">2. Problem Statement</h2>
+<p>People around us already hold practical skills — a colleague who can make spreadsheets do the boring work, a neighbour who repairs bicycles, a classmate who paints, a friend who has mastered conversational Spanish. At the same time, other people want to learn exactly those skills but have no easy, trustworthy way to find someone willing to teach them.</p>
+<p>Existing options each leave a gap:</p>
+<ul>
+<li><strong>Formal classes are expensive and slow.</strong> They follow a fixed syllabus and a fixed calendar, which does not suit someone who only needs one focused hour on one specific task.</li>
+<li><strong>Video platforms are passive.</strong> A learner can watch endless tutorials but cannot ask a question, agree on a time, or get guidance matched to their goal.</li>
+<li><strong>Social media and chat groups are noisy and unstructured.</strong> Requests get buried, there is no record of who agreed to teach whom, and there is no simple way to track whether a session actually happened.</li>
+<li><strong>Notice boards and word of mouth do not scale.</strong> They depend on who happens to see a poster, and there is no search, filtering or status tracking.</li>
+</ul>
+<p>What is missing is a <strong>lightweight, structured middle ground</strong>: a place where someone can list a skill in a few minutes, a learner can search and send a clear request with a suggested date and goal, and both sides can see the request through from <em>pending</em> to <em>accepted</em> to <em>completed</em>.</p>
+<h2 id="3-purpose-of-the-project">3. Purpose of the Project</h2>
+<p>The purpose of <strong>SkillBridge</strong> is to build a working web platform that makes peer-to-peer skill exchange easy to discover, easy to request and easy to manage. The platform treats every member as both a potential teacher and a potential learner: sharing a skill should feel as simple as posting a notice, and requesting a lesson should feel as clear as booking a ticket.</p>
+<p>The project also serves an academic purpose: to design and implement a complete, database-driven web application that demonstrates the full stack of skills covered in the course — semantic HTML, responsive CSS, client-side JavaScript, server-rendered Django views, form validation, relational database design, authentication, access control and automated testing.</p>
+<h2 id="4-target-users">4. Target Users</h2>
+<table>
+<thead>
+<tr>
+<th>User group</th>
+<th>Who they are</th>
+<th>What they need from SkillBridge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Student teachers</strong></td>
+<td>Students who know a practical skill (coding, design, a language, study techniques, music)</td>
+<td>A simple way to publish a skill and respond to requests between classes</td>
+</tr>
+<tr>
+<td><strong>Student learners</strong></td>
+<td>Students who want a specific skill without paying for a full course</td>
+<td>Search and filters, honest skill descriptions, and a clear way to request a session</td>
+</tr>
+<tr>
+<td><strong>Community members / young professionals</strong></td>
+<td>People outside campus (hobbyists, artisans, early-career workers)</td>
+<td>A low-friction channel to share skills such as cooking, repairs, budgeting, public speaking or interview practice</td>
+</tr>
+<tr>
+<td><strong>Administrators / lecturers</strong></td>
+<td>Staff overseeing the platform</td>
+<td>A secure admin area to manage members, categories, skills and requests, and to pause inappropriate content</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-proposed-features-at-least-five">5. Proposed Features (at least five)</h2>
+<ol>
+<li><strong>User registration and login.</strong> Members create an account with their name, username, unique email, a role preference (<em>learn</em>, <em>teach</em>, or <em>both</em>) and a password. The server validates every field (required fields, email format and uniqueness, password strength, password confirmation, community promise). Members can log in with either username or email and log out securely.</li>
+<li><strong>Browse, search and filter skills.</strong> A public board lists published skills nine at a time. Visitors can search across titles, descriptions, teachers and categories, filter by category, level and session format (online, in person, hybrid), sort results, and page through results. Search, filters and pagination update live without reloading the whole page, while still working without JavaScript.</li>
+<li><strong>Add and manage skills (CRUD).</strong> Logged-in members publish a skill with a title, category, description, level, format, duration, availability, meeting place where needed and a publish toggle. Owners can edit or delete their own skills from a dedicated <em>Manage skills</em> page; nobody else can. The server rejects incomplete or invalid skills with clear, inline messages.</li>
+<li><strong>Request learning sessions.</strong> A logged-in learner opens a skill and sends a request with a preferred date, time and a short message about their goal. Validation prevents past dates, dates too far ahead, messages that are too short, requests for one's own skill, requests for paused skills and duplicate open requests for the same skill.</li>
+<li><strong>Dashboard with request workflow.</strong> A personal dashboard shows pending requests waiting for the teacher's answer, accepted sessions, upcoming meetings, requests the member has sent as a learner, and history (completed, declined and cancelled). Teachers can <strong>accept</strong>, <strong>decline</strong> or <strong>mark completed</strong>; learners can <strong>cancel</strong>. Each action is checked on the server so only the right person can perform it at the right stage.</li>
+<li><strong>Skill detail pages and teacher profiles.</strong> Each skill has its own page with description, session facts, teacher information, related skills in the same category, and a call-to-action tailored to who is viewing it (request, view your request, or edit your own skill).</li>
+<li><strong>Profile management.</strong> Members update their name, email, role, location and short bio.</li>
+<li><strong>Admin and content moderation.</strong> A staff-only Django admin lets administrators manage users, categories, skills and requests, and quickly publish or pause skills.</li>
+</ol>
+<h2 id="6-database-plan-postgresql">6. Database Plan (PostgreSQL)</h2>
+<p>The system will use a relational PostgreSQL database with four related models:</p>
+<ul>
+<li><strong>User</strong> (custom Django user): account details plus role, location and bio. One user can teach many skills and make many learning requests.</li>
+<li><strong>Category</strong>: groups skills (for example Creative Arts, Technology &amp; Code, Language &amp; Communication). One category contains many skills.</li>
+<li><strong>Skill</strong>: belongs to one teacher and one category; records format, level, duration, availability, location and published state.</li>
+<li><strong>Booking</strong>: a learning request from one learner to the teacher of one skill, with date, time, message and status (pending, accepted, declined, completed, cancelled).</li>
+</ul>
+<p>Key integrity rules will be enforced in the database as well as in forms: unique email addresses, unique skill titles per teacher, category protection when skills exist, and at most one open request per learner per skill (a partial unique constraint covering <em>pending</em> and <em>accepted</em> requests).</p>
+<h2 id="7-proposed-technology-stack">7. Proposed Technology Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structure</td>
+<td>HTML5, Django templates</td>
+</tr>
+<tr>
+<td>Presentation</td>
+<td>CSS3 (custom responsive design system, no page builder)</td>
+</tr>
+<tr>
+<td>Behaviour</td>
+<td>JavaScript (fetch-based live filtering, modal confirmation, password tools, counters, mobile navigation)</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Python, Django</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td>Version control</td>
+<td>Git</td>
+</tr>
+<tr>
+<td>Browser for testing</td>
+<td>Google Chrome</td>
+</tr>
+</tbody>
+</table>
+<p>The site will <strong>not</strong> use SQLite or MongoDB. All data will live in PostgreSQL, including during development and testing.</p>
+<h2 id="8-minimum-pages-screens">8. Minimum Pages / Screens</h2>
+<p>Home, About, Register, Login, Explore Skills (board), Skill Detail, Add Skill, Edit Skill, Manage Skills, Dashboard, Booking (request) page, Profile, plus branded error pages (403, 404, 500) and the Django admin.</p>
+<h2 id="9-success-criteria">9. Success Criteria</h2>
+<ul>
+<li>A new visitor can register, publish a skill, find another skill, request a session and see the request on their dashboard.</li>
+<li>A teacher can accept, decline and complete requests, and a learner can cancel their own request; unauthorised users cannot.</li>
+<li>All forms reject invalid data on the server with helpful messages, and database constraints back up the application rules.</li>
+<li>CRUD operations work end to end: create, read, update and delete.</li>
+<li>The interface is usable on a phone-width screen and with a keyboard.</li>
+<li>Automated tests pass against PostgreSQL, and the main flows are demonstrated live in Chrome during the group demo.</li>
+</ul>
+<h2 id="10-plan-of-work">10. Plan of Work</h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Proposal, requirements, database and page design</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Django project, models, migrations, authentication, forms</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Skill CRUD, browse/search/filter, booking workflow, dashboards</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Responsive design and JavaScript enhancements, admin, seed data</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Testing (automated + Chrome), bug fixes, screenshots, report, demo preparation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-expected-deliverables">11. Expected Deliverables</h2>
+<p>A working website on a local machine (and deployment-ready configuration), complete source code, this PDF proposal, a short PDF report, screenshots in <code>screenshots/</code>, automated tests, and a live group demonstration.</p>
+</body>
+</html>

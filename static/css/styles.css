@@ -1,0 +1,12 @@
+/* ==========================================================================
+   SkillBridge — stylesheet entry point
+   Load order matters: tokens & chrome → page families → responsive overrides.
+   ========================================================================== */
+@import url("base.css");
+@import url("home.css");
+@import url("about-auth.css");
+@import url("board.css");
+@import url("detail.css");
+@import url("forms.css");
+@import url("dashboard.css");
+@import url("responsive.css");

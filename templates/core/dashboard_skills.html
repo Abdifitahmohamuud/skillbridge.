@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}Manage my skills · SkillBridge{% endblock %}
+{% block meta_description %}View, edit, pause or delete the skills you have shared on SkillBridge.{% endblock %}
+{% block body_class %}page-manage{% endblock %}
+
+{% block content %}
+<section class="manage-section">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      {% icon 'chevron-right' %}
+      <span aria-current="page">My skills</span>
+    </nav>
+
+    <div class="manage-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Manage skills</p>
+        <h1 class="manage-title">Your skills, on your terms.</h1>
+        <p class="manage-lede">Keep your listings fresh, pause something when life gets busy, or delete a skill you no longer want to teach. Everything you change shows up on the public board straight away.</p>
+      </div>
+      <div class="manage-head-actions">
+        <a class="btn btn-primary btn-lg" href="{% url 'add_skill' %}">{% icon 'plus' %} Share a new skill</a>
+        <a class="btn btn-outline btn-lg" href="{% url 'dashboard' %}">Back to dashboard</a>
+      </div>
+    </div>
+
+    {% if skills %}
+      <div class="manage-summary" aria-label="Skill listing summary">
+        <span class="summary-chip"><span class="summary-dot summary-dot-live"></span><strong>{{ active_count }}</strong> published</span>
+        <span class="summary-chip"><span class="summary-dot summary-dot-paused"></span><strong>{{ paused_count }}</strong> paused</span>
+        <span class="summary-chip summary-chip-note">{% icon 'info' %} Pausing hides a skill from the board. Deleting removes it and its booking requests for good.</span>
+      </div>
+
+      <div class="manage-list">
+        {% for skill in skills %}
+          <article class="manage-card{% if not skill.is_active %} is-paused{% endif %}">
+            <div class="manage-card-top">
+              <div class="manage-title-wrap">
+                <span class="manage-icon tone-{{ skill.category.tone }}" aria-hidden="true">{{ skill.category.icon }}</span>
+                <div>
+                  <div class="manage-tags">
+                    <span class="category-stamp"><span class="stamp-emoji" aria-hidden="true">{{ skill.category.icon }}</span>{{ skill.category.name }}</span>
+                    <span class="level-tag">{{ skill.get_level_display }}</span>
+                    {% if skill.is_active %}
+                      <span class="status-pill" data-status="published">Published</span>
+                    {% else %}
+                      <span class="status-pill" data-status="paused">{% icon 'pause' %} Paused</span>
+                    {% endif %}
+                  </div>
+                  <h2 class="manage-skill-title"><a href="{{ skill.get_absolute_url }}">{{ skill.title }}</a></h2>
+                </div>
+              </div>
+              <div class="manage-actions">
+                <a class="btn btn-sm btn-outline" href="{{ skill.get_absolute_url }}">{% icon 'eye' %} View</a>
+                <a class="btn btn-sm btn-primary" href="{% url 'edit_skill' skill.slug %}">{% icon 'edit' %} Edit</a>
+                <form method="post" action="{% url 'delete_skill' skill.slug %}" data-confirm="Delete “{{ skill.title }}” for good? This also removes {{ skill.total_bookings }} booking request{{ skill.total_bookings|pluralize }} attached to it and cannot be undone." data-confirm-title="Delete this skill?" data-confirm-button="Yes, delete skill" data-confirm-tone="danger">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-ghost-danger">{% icon 'trash' %} Delete</button>
+                </form>
+              </div>
+            </div>
+
+            <p class="manage-desc">{{ skill.description|truncatewords:30 }}</p>
+
+            <ul class="manage-meta" aria-label="Skill details">
+              <li>{% icon 'clock' %} {{ skill.duration_label }}</li>
+              <li>{% if skill.mode == 'online' %}{% icon 'monitor' %}{% elif skill.mode == 'in_person' %}{% icon 'map-pin' %}{% else %}{% icon 'globe' %}{% endif %} {{ skill.get_mode_display }}</li>
+              <li>{% icon 'calendar' %} {{ skill.availability }}</li>
+              <li>{% icon 'send' %} {{ skill.total_bookings }} request{{ skill.total_bookings|pluralize }}</li>
+              <li>{% icon 'message' %} {{ skill.pending_bookings }} pending <span class="byline-sep">·</span> {{ skill.accepted_bookings }} accepted</li>
+              <li>{% icon 'edit' %} Updated {{ skill.updated_at|date:"M j, Y" }}</li>
+            </ul>
+
+            {% if not skill.is_active and skill.pending_bookings %}
+              <p class="manage-note">{% icon 'info' %} This skill is paused, but {{ skill.pending_bookings }} pending request{{ skill.pending_bookings|pluralize }} can still be answered from your <a class="inline-link" href="{% url 'dashboard' %}#requests">dashboard</a>.</p>
+            {% elif skill.pending_bookings %}
+              <p class="manage-note manage-note-attention">{% icon 'message' %} {{ skill.pending_bookings }} request{{ skill.pending_bookings|pluralize }} waiting for your answer in your <a class="inline-link" href="{% url 'dashboard' %}#requests">dashboard</a>.</p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state empty-state-manage">
+        <div class="empty-art" aria-hidden="true">
+          <span class="empty-node empty-node-a"></span>
+          <span class="empty-node empty-node-b"></span>
+          <svg viewBox="0 0 48 36"><path d="M7 26C12 9 30 4 41 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 6"/></svg>
+          {% icon 'lightbulb' 'empty-search-icon' %}
+        </div>
+        <h2 class="empty-title">You haven't shared a skill yet</h2>
+        <p class="empty-text">Think of something you can show someone else in 30–90 minutes. A recipe, a formula, a repair, a phrase, a small piece of software — if you can demonstrate it, it belongs here.</p>
+        <div class="empty-actions">
+          <a class="btn btn-primary btn-lg" href="{% url 'add_skill' %}">{% icon 'plus' %} Share your first skill</a>
+          <a class="btn btn-ghost btn-lg" href="{% url 'skills' %}">See what others teach</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

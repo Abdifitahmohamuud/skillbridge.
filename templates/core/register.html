@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}Create your account · SkillBridge{% endblock %}
+{% block meta_description %}Join SkillBridge to browse skills, request lessons, and share what you know how to do.{% endblock %}
+{% block body_class %}page-auth page-register{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="container auth-grid">
+    <div class="auth-card">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Join SkillBridge</p>
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-sub">One account to learn, teach and swap skills. Already a member? <a class="inline-link" href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Log in instead</a>.</p>
+
+      <form method="post" action="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}" class="auth-form" data-auth-form novalidate>
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+        {% if form.non_field_errors %}
+          <div class="form-alert" role="alert">
+            {% icon 'alert-circle' %}
+            <div>
+              {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="form-row">
+          {% include "partials/form_field.html" with field=form.first_name %}
+          {% include "partials/form_field.html" with field=form.last_name %}
+        </div>
+
+        <div class="form-row">
+          {% include "partials/form_field.html" with field=form.username %}
+          {% include "partials/form_field.html" with field=form.email %}
+        </div>
+
+        {% include "partials/form_field.html" with field=form.role %}
+
+        <div class="form-row">
+          {% include "partials/form_field.html" with field=form.password1 %}
+          {% include "partials/form_field.html" with field=form.password2 %}
+        </div>
+
+        <div class="strength-meter" data-strength-meter>
+          <div class="strength-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p class="strength-label" data-strength-label>Password strength: start typing to check it.</p>
+        </div>
+
+        {% include "partials/form_field.html" with field=form.terms %}
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Create my account {% icon 'arrow-right' %}</button>
+        <p class="form-footnote">Your email is only used for SkillBridge account and booking updates.</p>
+      </form>
+    </div>
+
+    <aside class="auth-aside auth-aside-cobalt" aria-label="What you can do with a SkillBridge account">
+      <svg class="auth-aside-art" viewBox="0 0 460 580" aria-hidden="true" focusable="false">
+        <path d="M-30 460C70 140 330 60 500 310" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 13"/>
+        <circle cx="18" cy="408" r="15" class="aside-node aside-node-a"/>
+        <circle cx="444" cy="256" r="15" class="aside-node aside-node-b"/>
+        <path d="m382 62 10 27 27 10-27 10-10 27-10-27-27-10 27-10 10-27Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>
+      <p class="auth-aside-kicker">What you get</p>
+      <h2 class="auth-aside-title">One account.<br>Two ways to grow.</h2>
+      <ul class="auth-perks">
+        <li>
+          <span class="auth-perk-icon">{% icon 'compass' %}</span>
+          <div>
+            <strong>Learn without guesswork</strong>
+            <p>Search real skills, see who teaches them, and request a time that works for you.</p>
+          </div>
+        </li>
+        <li>
+          <span class="auth-perk-icon">{% icon 'lightbulb' %}</span>
+          <div>
+            <strong>Teach on your terms</strong>
+            <p>Publish a skill in minutes. Edit it, pause it or remove it whenever life changes.</p>
+          </div>
+        </li>
+        <li>
+          <span class="auth-perk-icon">{% icon 'message' %}</span>
+          <div>
+            <strong>Keep every request in one place</strong>
+            <p>Your dashboard shows what is pending, what is confirmed, and what is next.</p>
+          </div>
+        </li>
+      </ul>
+      <blockquote class="auth-quote">
+        “Everyone knows something worth passing on.”
+        <cite>The idea behind SkillBridge</cite>
+      </blockquote>
+    </aside>
+  </div>
+</section>
+{% endblock %}

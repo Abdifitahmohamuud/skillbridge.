@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}Page not found · SkillBridge{% endblock %}
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-section">
+  <div class="container error-grid">
+    <div class="error-art" aria-hidden="true">
+      <span class="error-code">404</span>
+      <svg viewBox="0 0 480 240" focusable="false">
+        <path d="M40 190C110 80 190 90 240 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+        <path d="M240 130C300 170 370 160 440 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+        <circle cx="40" cy="190" r="16" fill="#D9FF57" stroke="currentColor" stroke-width="3"/>
+        <circle cx="440" cy="60" r="16" fill="#2447F5" stroke="currentColor" stroke-width="3"/>
+        <circle cx="240" cy="130" r="23" fill="#FCFCF7" stroke="currentColor" stroke-width="3"/>
+        <path d="m232 122 16 16M248 122l-16 16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="error-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> 404 · Page not found</p>
+      <h1>This part of the bridge isn't built yet.</h1>
+      <p>The page may have moved, the skill may have been removed, or the link might have a typo. The board is still full of things worth learning, though.</p>
+      <div class="error-actions">
+        <a class="btn btn-primary btn-lg" href="{% url 'skills' %}">Explore skills {% icon 'arrow-right' %}</a>
+        <a class="btn btn-outline btn-lg" href="{% url 'home' %}">Back to home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

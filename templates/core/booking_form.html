@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}Request {{ skill.title }} · SkillBridge{% endblock %}
+{% block meta_description %}Send a learning request for {{ skill.title }} with your preferred date, time and goal.{% endblock %}
+{% block body_class %}page-booking{% endblock %}
+
+{% block content %}
+<section class="booking-section">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'skills' %}">Explore skills</a>
+      {% icon 'chevron-right' %}
+      <a href="{{ skill.get_absolute_url }}">{{ skill.title }}</a>
+      {% icon 'chevron-right' %}
+      <span aria-current="page">Request lesson</span>
+    </nav>
+
+    <div class="booking-head">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Send a learning request</p>
+      <h1 class="booking-title">Ask {{ skill.teacher.first_name }} to show you how.</h1>
+      <p class="booking-lede">Pick a realistic date and time, then tell {{ skill.teacher.first_name }} where you are starting from and what you want to be able to do. A clear request is easy to say yes to.</p>
+    </div>
+
+    <div class="booking-layout">
+      <div class="booking-form-card">
+        <form method="post" class="booking-form" data-booking-form novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="form-alert" role="alert">
+              {% icon 'alert-circle' %}
+              <div>
+                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          <fieldset class="form-section">
+            <legend class="form-section-title"><span class="form-section-num">1</span> When would you like to meet?</legend>
+            <div class="form-row">
+              {% include "partials/form_field.html" with field=form.preferred_date %}
+              {% include "partials/form_field.html" with field=form.preferred_time %}
+            </div>
+            <p class="booking-hint">{% icon 'info' %} {{ skill.teacher.first_name }} is usually free: <strong>{{ skill.availability }}</strong>. This is a request, not a confirmed booking — the teacher will accept or decline it.</p>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend class="form-section-title"><span class="form-section-num">2</span> What do you want to learn?</legend>
+            {% include "partials/form_field.html" with field=form.message %}
+            <p class="char-counter" aria-live="polite"><span data-char-counter="booking-message-count">0</span> / 500 characters</p>
+          </fieldset>
+
+          <div class="request-flow" aria-label="After you send this request">
+            <div class="request-flow-step">
+              <span class="flow-dot flow-dot-current">{% icon 'send' %}</span>
+              <strong>You send it</strong>
+              <small>Status: Pending</small>
+            </div>
+            <span class="flow-line" aria-hidden="true"></span>
+            <div class="request-flow-step">
+              <span class="flow-dot">{% icon 'message' %}</span>
+              <strong>Teacher replies</strong>
+              <small>Accepted or declined</small>
+            </div>
+            <span class="flow-line" aria-hidden="true"></span>
+            <div class="request-flow-step">
+              <span class="flow-dot">{% icon 'swap' %}</span>
+              <strong>You meet &amp; learn</strong>
+              <small>Then it's completed</small>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <button type="submit" class="btn btn-primary btn-lg">{% icon 'send' %} Send learning request</button>
+            <a class="btn btn-ghost btn-lg" href="{{ skill.get_absolute_url }}">Back to skill</a>
+          </div>
+          <p class="form-footnote">You can cancel this request from your dashboard while it is pending or accepted.</p>
+        </form>
+      </div>
+
+      <aside class="booking-aside">
+        <div class="booking-summary">
+          <div class="booking-summary-head">
+            <span class="category-stamp"><span class="stamp-emoji" aria-hidden="true">{{ skill.category.icon }}</span>{{ skill.category.name }}</span>
+            <span class="level-tag">{{ skill.get_level_display }}</span>
+          </div>
+          <h2 class="booking-summary-title">{{ skill.title }}</h2>
+          <div class="booking-teacher">
+            <span class="avatar avatar-md tone-{{ skill.teacher.avatar_tone }}">{{ skill.teacher.initials }}</span>
+            <div>
+              <strong>{{ skill.teacher.display_name }}</strong>
+              <span>{{ skill.teacher.location|default:"SkillBridge community" }}</span>
+            </div>
+          </div>
+          <ul class="booking-summary-list">
+            <li>{% icon 'clock' %}<span><strong>{{ skill.duration_label }}</strong> one-to-one session</span></li>
+            <li>{% if skill.mode == 'online' %}{% icon 'monitor' %}{% elif skill.mode == 'in_person' %}{% icon 'map-pin' %}{% else %}{% icon 'globe' %}{% endif %}<span><strong>{{ skill.get_mode_display }}</strong>{% if skill.needs_location %} · {{ skill.location }}{% else %} · link shared after acceptance{% endif %}</span></li>
+            <li>{% icon 'calendar' %}<span>Usually free <strong>{{ skill.availability }}</strong></span></li>
+          </ul>
+          <div class="booking-summary-description">
+            <span class="tiny-kicker">What you'll cover</span>
+            <p>{{ skill.description|truncatewords:28 }}</p>
+          </div>
+          <a class="text-link" href="{{ skill.get_absolute_url }}">See full skill details {% icon 'arrow-right' %}</a>
+        </div>
+
+        <div class="sidebar-tip">
+          <span class="sidebar-tip-icon tone-lime">{% icon 'lightbulb' %}</span>
+          <div>
+            <strong>Three things that help</strong>
+            <p><b>Be specific:</b> “I want to fix a flat tyre” beats “teach me bikes.”<br><b>Be realistic:</b> give the teacher at least a day or two to reply.<br><b>Be kind:</b> teachers are volunteers sharing their time.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

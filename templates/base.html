@@ -1,0 +1,30 @@
+{% load static skillbridge_tags %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SkillBridge — Share what you know. Learn what you don't.{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}SkillBridge connects people who love to teach with people who want to learn. Browse skills, request a session, or share your own.{% endblock %}">
+  <meta name="theme-color" content="#2447F5">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="preload" href="{% static 'fonts/bricolage-grotesque-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/dm-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "partials/icon_sprite.html" %}
+  {% include "partials/header.html" %}
+
+  <main id="main" class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/toasts.html" %}
+  {% include "partials/confirm_modal.html" %}
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

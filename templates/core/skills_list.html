@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}Explore skills · SkillBridge{% endblock %}
+{% block meta_description %}Browse practical skills shared by the SkillBridge community. Search by topic, teacher, level or session format and request a lesson.{% endblock %}
+{% block body_class %}page-skills{% endblock %}
+
+{% block content %}
+<section class="board-hero">
+  <div class="container board-hero-grid">
+    <div class="board-hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> The skill board</p>
+      <h1>Find something new to <span class="marker marker-lime">get good at.</span></h1>
+      <p class="board-hero-lede">Every skill here is taught by a real person in the SkillBridge community. Search by topic or teacher, narrow it down to what fits your week, then send a request when something clicks.</p>
+    </div>
+
+    <div class="board-ticket" aria-hidden="true">
+      <span class="ticket-notch ticket-notch-left"></span>
+      <span class="ticket-notch ticket-notch-right"></span>
+      <div class="ticket-head">
+        <span class="ticket-brand">
+          <svg viewBox="0 0 48 36" focusable="false">
+            <path d="M7 26C12 9 30 4 41 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 6"/>
+            <circle cx="7" cy="26" r="5.4" fill="#D9FF57" stroke="currentColor" stroke-width="2.4"/>
+            <circle cx="41" cy="16" r="5.4" fill="#2447F5" stroke="currentColor" stroke-width="2.4"/>
+          </svg>
+          Skill pass
+        </span>
+        <span class="ticket-serial">No. {{ board_total|stringformat:"03d" }}</span>
+      </div>
+      <div class="ticket-main">
+        <span class="ticket-number">{{ board_total }}</span>
+        <div>
+          <p class="ticket-title">skill{{ board_total|pluralize }} on the board</p>
+          <p class="ticket-sub">across {{ categories|length }} categor{{ categories|length|pluralize:"y,ies" }}</p>
+        </div>
+      </div>
+      <div class="ticket-perf" aria-hidden="true"></div>
+      <div class="ticket-foot">
+        <span>{% icon 'calendar' %} Good for one new skill</span>
+        <span class="ticket-stamp">No expiry</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section board-section">
+  <div class="container">
+    <form class="filter-panel" id="skills-filter-form" method="get" action="{% url 'skills' %}" data-skills-filter>
+      <div class="filter-top">
+        <div class="filter-search">
+          <label class="sr-only" for="skill-search">Search skills, teachers or topics</label>
+          <span class="search-icon" aria-hidden="true">{% icon 'search' %}</span>
+          <input class="search-input" id="skill-search" type="search" name="q" value="{{ q }}" placeholder="Search skills, teachers or topics…" autocomplete="off" maxlength="100">
+          <button type="button" class="search-clear" data-search-clear aria-label="Clear search"{% if not q %} hidden{% endif %}>{% icon 'close' %}</button>
+        </div>
+
+        <div class="filter-selects">
+          <div class="filter-group">
+            <label for="filter-level">Level</label>
+            <div class="select-shell">
+              <select id="filter-level" name="level">
+                <option value="">Any level</option>
+                {% for value, label in levels %}
+                  <option value="{{ value }}"{% if selected_level == value %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              {% icon 'chevron-down' %}
+            </div>
+          </div>
+          <div class="filter-group">
+            <label for="filter-mode">Format</label>
+            <div class="select-shell">
+              <select id="filter-mode" name="mode">
+                <option value="">Any format</option>
+                {% for value, label in modes %}
+                  <option value="{{ value }}"{% if selected_mode == value %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              {% icon 'chevron-down' %}
+            </div>
+          </div>
+          <div class="filter-group">
+            <label for="filter-sort">Sort by</label>
+            <div class="select-shell">
+              <select id="filter-sort" name="sort">
+                <option value="newest"{% if sort == 'newest' %} selected{% endif %}>Newest first</option>
+                <option value="title"{% if sort == 'title' %} selected{% endif %}>Title A–Z</option>
+                <option value="shortest"{% if sort == 'shortest' %} selected{% endif %}>Shortest session</option>
+                <option value="longest"{% if sort == 'longest' %} selected{% endif %}>Longest session</option>
+              </select>
+              {% icon 'chevron-down' %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <fieldset class="category-filter">
+        <legend>Category</legend>
+        <div class="chip-row">
+          <label class="chip">
+            <input type="radio" name="category" value=""{% if not active_category %} checked{% endif %}>
+            <span>All skills <em>{{ board_total }}</em></span>
+          </label>
+          {% for category in categories %}
+            <label class="chip">
+              <input type="radio" name="category" value="{{ category.slug }}"{% if selected_category == category.slug %} checked{% endif %}>
+              <span><span aria-hidden="true">{{ category.icon }}</span> {{ category.name }} <em>{{ category.public_skill_count }}</em></span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <noscript>
+        <div class="filter-noscript">
+          <button type="submit" class="btn btn-primary">Apply filters</button>
+        </div>
+      </noscript>
+    </form>
+
+    {% include "partials/skill_grid.html" %}
+  </div>
+</section>
+
+<section class="section board-cta-section">
+  <div class="container">
+    <div class="board-cta">
+      <div class="board-cta-icon" aria-hidden="true">{% icon 'lightbulb' %}</div>
+      <div class="board-cta-copy">
+        <h2>Not seeing the skill you were hoping for?</h2>
+        <p>If you know how to do it, someone else is probably looking for it too. The board only grows when people share.</p>
+      </div>
+      <a class="btn btn-ink btn-lg" href="{% url 'add_skill' %}">{% icon 'plus' %} Share that skill</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

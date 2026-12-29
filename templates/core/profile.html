@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}Edit your profile · SkillBridge{% endblock %}
+{% block meta_description %}Update your SkillBridge name, email, role, location and bio.{% endblock %}
+{% block body_class %}page-profile{% endblock %}
+
+{% block content %}
+<section class="editor-section profile-section">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      {% icon 'chevron-right' %}
+      <span aria-current="page">Edit profile</span>
+    </nav>
+
+    <div class="editor-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Your profile</p>
+        <h1 class="editor-title">The person behind the skills.</h1>
+        <p class="editor-lede">A short, honest profile helps learners know who they are learning from. Your email stays private and is only used for account and booking updates.</p>
+      </div>
+    </div>
+
+    <div class="editor-grid">
+      <div class="editor-card">
+        <form method="post" class="editor-form" data-profile-form novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="form-alert" role="alert">
+              {% icon 'alert-circle' %}
+              <div>
+                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          <fieldset class="form-section">
+            <legend class="form-section-title"><span class="form-section-num">1</span> The basics</legend>
+            <div class="form-row">
+              {% include "partials/form_field.html" with field=form.first_name %}
+              {% include "partials/form_field.html" with field=form.last_name %}
+            </div>
+            {% include "partials/form_field.html" with field=form.email %}
+            {% include "partials/form_field.html" with field=form.location %}
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend class="form-section-title"><span class="form-section-num">2</span> How you want to take part</legend>
+            {% include "partials/form_field.html" with field=form.role %}
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend class="form-section-title"><span class="form-section-num">3</span> About you</legend>
+            {% include "partials/form_field.html" with field=form.bio %}
+            <p class="char-counter" aria-live="polite"><span data-char-counter="profile-bio-count">0</span> / 500 characters</p>
+          </fieldset>
+
+          <div class="editor-actions">
+            <button type="submit" class="btn btn-primary btn-lg">{% icon 'check' %} Save profile</button>
+            <a class="btn btn-ghost btn-lg" href="{% url 'dashboard' %}">Cancel</a>
+          </div>
+        </form>
+      </div>
+
+      <aside class="editor-aside">
+        <div class="profile-preview">
+          <p class="tiny-kicker">How your profile reads</p>
+          <div class="profile-preview-head">
+            <span class="avatar avatar-xl tone-{{ user.avatar_tone }}">{{ user.initials }}</span>
+            <div>
+              <h2>{{ user.display_name }}</h2>
+              <p>@{{ user.username }}</p>
+            </div>
+          </div>
+          <p class="profile-preview-role">{{ user.get_role_display }}</p>
+          <p class="profile-preview-bio">{{ user.bio|default:"No bio yet. Tell people what you teach, what you are learning, and how you like to swap skills." }}</p>
+          <dl class="profile-preview-facts">
+            <div><dt>{% icon 'map-pin' %} Location</dt><dd>{{ user.location|default:"Not added yet" }}</dd></div>
+            <div><dt>{% icon 'book-open' %} Published skills</dt><dd>{{ user.skills_shared_count }}</dd></div>
+            <div><dt>{% icon 'calendar' %} Member since</dt><dd>{{ user.date_joined|date:"F Y" }}</dd></div>
+          </dl>
+        </div>
+
+        <div class="editor-note">
+          <h2>What stays the same?</h2>
+          <p>Your username (<strong>@{{ user.username }}</strong>) is your permanent handle and cannot be changed here. Your password is managed separately and is never shown on this page.</p>
+          <p class="editor-note-foot">Changing your email updates how you log in. Use an address you can access.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

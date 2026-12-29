@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}Log in · SkillBridge{% endblock %}
+{% block meta_description %}Log in to your SkillBridge account to manage skills, requests and upcoming learning sessions.{% endblock %}
+{% block body_class %}page-auth page-login{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="container auth-grid">
+    <div class="auth-card">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Welcome back</p>
+      <h1 class="auth-title">Pick up where you left off.</h1>
+      <p class="auth-sub">Log in to manage your skills, answer requests and see what is coming up. New here? <a class="inline-link" href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a>.</p>
+
+      <form method="post" action="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}" class="auth-form" novalidate>
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+        {% if form.non_field_errors %}
+          <div class="form-alert" role="alert">
+            {% icon 'alert-circle' %}
+            <div>
+              {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% include "partials/form_field.html" with field=form.username %}
+        {% include "partials/form_field.html" with field=form.password %}
+
+        <div class="form-options">
+          <label class="checkbox-label checkbox-label-sm" for="id_remember_me">
+            <input type="checkbox" name="remember_me" id="id_remember_me" class="checkbox-input">
+            <span>Keep me signed in on this device</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Log in to SkillBridge {% icon 'arrow-right' %}</button>
+      </form>
+
+      <details class="demo-hint">
+        <summary>{% icon 'sparkles' %} Presenting the project? Use a demo account</summary>
+        <div class="demo-hint-body">
+          <p><span class="demo-role">Learner</span> <code>amina</code> <span class="demo-sep">/</span> <code>SkillBridge2026!</code></p>
+          <p><span class="demo-role">Teacher</span> <code>maya</code> or <code>tunde</code> <span class="demo-sep">/</span> <code>SkillBridge2026!</code></p>
+          <p class="demo-note">Demo accounts are created by <code>python manage.py seed_demo</code>. Change them before any real-world use.</p>
+        </div>
+      </details>
+
+      <p class="auth-switch">New to SkillBridge? <a class="inline-link" href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account {% icon 'arrow-right' %}</a></p>
+    </div>
+
+    <aside class="auth-aside auth-aside-ink" aria-label="Inside your SkillBridge dashboard">
+      <svg class="auth-aside-art" viewBox="0 0 460 580" aria-hidden="true" focusable="false">
+        <path d="M-40 380C90 80 340 110 500 430" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 13"/>
+        <circle cx="18" cy="350" r="15" class="aside-node aside-node-a"/>
+        <circle cx="458" cy="384" r="15" class="aside-node aside-node-b"/>
+        <path d="m72 92 9 24 24 9-24 9-9 24-9-24-24-9 24-9 9-24Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>
+      <p class="auth-aside-kicker">Inside your dashboard</p>
+      <h2 class="auth-aside-title">Teaching and learning, finally in one tidy place.</h2>
+
+      <div class="aside-preview" aria-hidden="true">
+        <div class="aside-preview-card aside-preview-card-a">
+          <span class="aside-preview-pill">Accepted</span>
+          <strong>Conversational Spanish for travel</strong>
+          <span class="aside-preview-meta">{% icon 'calendar' %} Thursday · 18:30</span>
+        </div>
+        <div class="aside-preview-card aside-preview-card-b">
+          <span class="aside-preview-pill aside-preview-pill-warm">Pending request</span>
+          <strong>Beginner watercolor postcards</strong>
+          <span class="aside-preview-meta">{% icon 'user' %} Amina wants to join</span>
+        </div>
+      </div>
+
+      <ul class="auth-perks auth-perks-compact">
+        <li>
+          <span class="auth-perk-icon">{% icon 'check-circle' %}</span>
+          <div>
+            <strong>One-click answers</strong>
+            <p>Accept, decline or complete requests without email tag.</p>
+          </div>
+        </li>
+        <li>
+          <span class="auth-perk-icon">{% icon 'edit' %}</span>
+          <div>
+            <strong>Your skills, your control</strong>
+            <p>Edit details, pause a listing or delete it for good.</p>
+          </div>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% load skillbridge_tags %}
+<div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false">
+  {% for message in messages %}
+    <div class="toast toast-{{ message.tags|default:'info' }}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}" data-toast>
+      <span class="toast-icon">
+        {% if message.tags == 'success' %}{% icon 'check-circle' %}
+        {% elif message.tags == 'error' %}{% icon 'alert-circle' %}
+        {% elif message.tags == 'warning' %}{% icon 'alert-circle' %}
+        {% else %}{% icon 'info' %}{% endif %}
+      </span>
+      <p class="toast-text">{{ message }}</p>
+      <button type="button" class="toast-close" data-dismiss-toast aria-label="Dismiss notification">{% icon 'close' %}</button>
+    </div>
+  {% endfor %}
+</div>

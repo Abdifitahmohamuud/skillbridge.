@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% load skillbridge_tags %}
+
+{% block title %}About SkillBridge — Why we built a skill-sharing bridge{% endblock %}
+{% block meta_description %}Learn why SkillBridge exists, how the peer-to-peer skill exchange works, and what we believe about sharing knowledge.{% endblock %}
+{% block body_class %}page-about{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+  <div class="container about-hero-grid">
+    <div class="about-hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> About SkillBridge</p>
+      <h1 class="about-title">Talent is everywhere. <span class="marker marker-lime">Access isn't.</span></h1>
+      <p class="about-lede">SkillBridge is a web-based skill sharing and knowledge exchange platform. We connect people who want to learn something practical with people who can show them how — one clear, friendly request at a time.</p>
+      <div class="about-hero-actions">
+        <a class="btn btn-primary btn-lg" href="{% url 'skills' %}">Explore the skill board {% icon 'arrow-right' %}</a>
+        <a class="btn btn-outline btn-lg" href="#purpose">Read our purpose</a>
+      </div>
+    </div>
+
+    <div class="about-diagram" aria-label="SkillBridge connects someone who knows with someone who wants to learn">
+      <div class="diagram-glow" aria-hidden="true"></div>
+      <div class="diagram-node diagram-node-left">
+        <span class="diagram-avatar tone-coral">MC</span>
+        <span class="diagram-role">Someone who knows</span>
+        <strong>Watercolour on a Saturday morning</strong>
+      </div>
+      <div class="diagram-bridge" aria-hidden="true">
+        <span class="diagram-dot diagram-dot-a"></span>
+        <span class="diagram-dot diagram-dot-b"></span>
+        <span class="diagram-dot diagram-dot-c"></span>
+        <span class="diagram-label">SkillBridge</span>
+      </div>
+      <div class="diagram-node diagram-node-right">
+        <span class="diagram-avatar tone-cobalt">AH</span>
+        <span class="diagram-role">Someone who wants to learn</span>
+        <strong>A handmade postcard for her sister</strong>
+      </div>
+      <div class="diagram-tag diagram-tag-one">{% icon 'message' %} Ask clearly</div>
+      <div class="diagram-tag diagram-tag-two">{% icon 'check-circle' %} Show up curious</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <dl class="stats-strip stats-strip-about" aria-label="SkillBridge in numbers">
+      <div class="stat"><dt>Published skills</dt><dd>{{ stats.skills }}</dd></div>
+      <div class="stat"><dt>Community members</dt><dd>{{ stats.members }}</dd></div>
+      <div class="stat"><dt>Skill categories</dt><dd>{{ stats.categories }}</dd></div>
+      <div class="stat"><dt>Sessions completed</dt><dd>{{ stats.completed }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section purpose-section" id="purpose">
+  <div class="container purpose-grid">
+    <div class="purpose-statement">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> The problem &amp; our purpose</p>
+      <h2 class="section-title">Useful knowledge is too often locked behind the wrong doors.</h2>
+    </div>
+    <div class="purpose-copy">
+      <div class="purpose-block">
+        <h3><span class="purpose-num">A</span> The problem</h3>
+        <p>Learning a practical skill usually means paying for a long course, decoding jargon-heavy tutorials, or simply not knowing who to ask. Meanwhile, plenty of people around us already know exactly how to do the thing — they just have no easy way to offer it.</p>
+        <p>That gap is not a shortage of talent. It is a missing bridge.</p>
+      </div>
+      <div class="purpose-block">
+        <h3><span class="purpose-num">B</span> Our purpose</h3>
+        <p>SkillBridge makes that bridge concrete. Teachers publish a skill with a clear description, session length, format and availability. Learners browse, ask a specific question with a preferred date and time, and the teacher accepts or declines from their dashboard.</p>
+        <p>The goal is simple: make sharing what you know as normal as asking for help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section values-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> What we believe</p>
+        <h2 class="section-title">Four habits that make a good exchange.</h2>
+      </div>
+      <p class="section-lede">SkillBridge is built around small, human commitments. They shape how the platform works — and how we hope people use it.</p>
+    </div>
+
+    <div class="values-grid">
+      <article class="value-card tone-lime">
+        <span class="value-icon">{% icon 'sparkles' %}</span>
+        <h3>Practical over perfect</h3>
+        <p>You do not need a polished curriculum. A clear outcome, a little patience and a real example go a long way.</p>
+      </article>
+      <article class="value-card tone-cobalt">
+        <span class="value-icon">{% icon 'heart' %}</span>
+        <h3>Generous with knowledge</h3>
+        <p>If you benefited from someone's help, pass it on. The best way to keep a skill alive is to teach it to someone else.</p>
+      </article>
+      <article class="value-card tone-coral">
+        <span class="value-icon">{% icon 'message' %}</span>
+        <h3>Clear and kind</h3>
+        <p>Say what you want to learn, say when you are free, and answer requests honestly. Specific requests are easier to say yes to.</p>
+      </article>
+      <article class="value-card tone-lilac">
+        <span class="value-icon">{% icon 'graduation' %}</span>
+        <h3>Open to beginners</h3>
+        <p>Questions are not interruptions. Every session should leave room for "I don't understand yet — can you show me again?"</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section about-how" id="how-it-works">
+  <div class="container about-how-grid">
+    <div class="about-how-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> How the platform works</p>
+      <h2 class="section-title">Built for the whole exchange, not just the listing.</h2>
+      <p class="about-how-lede">SkillBridge handles the full loop: discover a skill, request a session, respond as a teacher, and keep track of what is coming up. Everything lives in one dashboard.</p>
+      <a class="btn btn-primary" href="{% url 'register' %}">Create your account {% icon 'arrow-right' %}</a>
+    </div>
+
+    <ol class="about-flow">
+      <li class="about-flow-item">
+        <span class="flow-badge">{% icon 'search' %}</span>
+        <div>
+          <h3>Discover</h3>
+          <p>Search by keyword, filter by category, level or format, and read the full session description before requesting.</p>
+        </div>
+      </li>
+      <li class="about-flow-item">
+        <span class="flow-badge">{% icon 'send' %}</span>
+        <div>
+          <h3>Request</h3>
+          <p>Signed-in learners choose a preferred date, time and short note about their goal. Requests are validated before they are sent.</p>
+        </div>
+      </li>
+      <li class="about-flow-item">
+        <span class="flow-badge">{% icon 'check-circle' %}</span>
+        <div>
+          <h3>Respond &amp; meet</h3>
+          <p>Teachers accept or decline from their dashboard. Accepted sessions can be marked complete once they happen.</p>
+        </div>
+      </li>
+      <li class="about-flow-item">
+        <span class="flow-badge">{% icon 'swap' %}</span>
+        <div>
+          <h3>Share back</h3>
+          <p>Publish, edit, pause or delete your own skills at any time. Every member can be both a teacher and a learner.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section faq-section" id="faq">
+  <div class="container faq-grid">
+    <div class="faq-intro">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Common questions</p>
+      <h2 class="section-title">Good to know before you join.</h2>
+      <p class="section-lede">Still unsure about something? These are the questions we hear most often from new members.</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Is SkillBridge free to use? <span class="faq-plus" aria-hidden="true">{% icon 'plus' %}</span></summary>
+        <div class="faq-answer"><p>Yes. Creating an account, publishing a skill and sending learning requests are all free. SkillBridge is built as a peer-to-peer exchange, not a marketplace.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need a qualification to teach a skill? <span class="faq-plus" aria-hidden="true">{% icon 'plus' %}</span></summary>
+        <div class="faq-answer"><p>No certificate is required. We ask that you describe honestly what you will cover and who the session is for. If you can demonstrate it clearly and patiently, you can teach it.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>What happens after I send a learning request? <span class="faq-plus" aria-hidden="true">{% icon 'plus' %}</span></summary>
+        <div class="faq-answer"><p>It appears as "Pending" in your dashboard and in the teacher's requests list. The teacher can accept or decline it. Once accepted, it becomes an upcoming session, and either side can track it until it is completed.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I pause a skill without deleting it? <span class="faq-plus" aria-hidden="true">{% icon 'plus' %}</span></summary>
+        <div class="faq-answer"><p>Yes. Uncheck "Publish this skill on the board" while editing, or use the pause option when managing your skills. Paused skills disappear from the public board and stop accepting new requests, but your existing bookings stay visible.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I both teach and learn? <span class="faq-plus" aria-hidden="true">{% icon 'plus' %}</span></summary>
+        <div class="faq-answer"><p>Absolutely — that is the point. Your role choice (learn, teach, or both) only shapes your dashboard. Any account can publish skills and request lessons.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-band">
+      <svg class="cta-band-art" viewBox="0 0 420 260" aria-hidden="true" focusable="false">
+        <path d="M20 230C80 40 300 10 400 140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+        <circle cx="20" cy="230" r="14" class="cta-node-a" />
+        <circle cx="400" cy="140" r="14" class="cta-node-b" />
+      </svg>
+      <div class="cta-copy">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Join the exchange</p>
+        <h2>Learn something. Teach something. Repeat.</h2>
+        <p>Create a free account and explore the board in under a minute.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-lime btn-lg" href="{% url 'register' %}">Join SkillBridge {% icon 'arrow-right' %}</a>
+        <a class="btn btn-ghost-light btn-lg" href="{% url 'skills' %}">Browse skills</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

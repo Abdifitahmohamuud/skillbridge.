@@ -1,0 +1,13 @@
+{% load skillbridge_tags %}
+<div class="modal" id="confirm-modal" hidden>
+  <div class="modal-backdrop" data-modal-cancel></div>
+  <div class="modal-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text" tabindex="-1">
+    <div class="modal-icon" aria-hidden="true">{% icon 'alert-circle' %}</div>
+    <h2 class="modal-title" id="confirm-title">Are you sure?</h2>
+    <p class="modal-text" id="confirm-text" data-confirm-text></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-modal-cancel>Keep it</button>
+      <button type="button" class="btn btn-danger" data-modal-confirm>Yes, remove it</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkillBridge — Project Report</title>
+<style>
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../static/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../static/fonts/dm-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@page { size: A4; margin: 14mm 14mm 15mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  font-size: 9.7pt;
+  line-height: 1.5;
+  color: #1d2435;
+  margin: 0;
+}
+h1 {
+  font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font-size: 25pt;
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: #111827;
+  margin: 0 0 2mm;
+}
+h1 + p {
+  font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font-size: 12.5pt;
+  font-weight: 500;
+  color: #2447F5;
+  margin: 0 0 4mm;
+  padding-bottom: 4mm;
+  border-bottom: 2.5px solid #111827;
+}
+h2 {
+  font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 700;
+  color: #2447F5;
+  margin: 7mm 0 2.6mm;
+  padding-bottom: 1.4mm;
+  border-bottom: 1.6px solid #111827;
+  break-after: avoid;
+}
+h3 {
+  font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font-size: 11.4pt;
+  font-weight: 650;
+  color: #111827;
+  margin: 5mm 0 1.6mm;
+  break-after: avoid;
+}
+p { margin: 0 0 2.6mm; orphans: 3; widows: 3; }
+a { color: #2447F5; text-decoration: none; }
+strong { color: #111827; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2mm 0 4.2mm;
+  font-size: 8.7pt;
+  line-height: 1.4;
+}
+thead { display: table-header-group; }
+table thead:has(th:empty) { display: none; }
+th {
+  background: #111827;
+  color: #fff;
+  text-align: left;
+  padding: 2mm 2.2mm;
+  font-weight: 600;
+  border: 1px solid #111827;
+}
+td {
+  border: 1px solid #d7deef;
+  padding: 1.8mm 2.2mm;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f4f7ff; }
+tr { break-inside: avoid; }
+blockquote {
+  margin: 3mm 0 4.5mm;
+  padding: 3.2mm 4.2mm;
+  background: #EEF3FF;
+  border-left: 3.5px solid #2447F5;
+  border-radius: 0 6px 6px 0;
+  font-size: 9.3pt;
+}
+blockquote p { margin: 0; }
+blockquote strong { color: #2447F5; }
+code {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 8.6pt;
+  background: #e9efff;
+  color: #172554;
+  padding: 0.2mm 1.1mm;
+  border-radius: 2.5px;
+}
+pre {
+  background: #111827;
+  color: #EEF3FF;
+  padding: 3.2mm 4mm;
+  border-radius: 6px;
+  font-size: 8.2pt;
+  line-height: 1.45;
+  break-inside: avoid;
+  white-space: pre-wrap;
+  margin: 2mm 0 4mm;
+}
+pre code { background: none; color: inherit; padding: 0; font-size: 8.2pt; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.6mm; }
+li { margin-bottom: 1.1mm; }
+hr { border: 0; border-top: 1.5px solid #cbb8ff; margin: 5mm 0; }
+.page-break { break-before: page; height: 0; }
+.shot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.6mm 5mm;
+  margin-top: 1mm;
+  break-inside: avoid;
+}
+figure { margin: 0; break-inside: avoid; text-align: center; }
+figure img {
+  width: 100%;
+  height: 50mm;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid #c7d1ec;
+  border-radius: 5px;
+  background: #fff;
+  display: block;
+}
+figure.fit img { object-fit: contain; background: #eef3ff; }
+.shots-mobile figure img { height: 86mm; }
+.shots-mobile figure.fit img { object-fit: contain; background: #eef3ff; }
+.shots-mobile figure.fit.wide img { height: 60mm; }
+.shots-mobile { align-items: start; }
+figure figcaption {
+  font-size: 7.9pt;
+  line-height: 1.35;
+  color: #455066;
+  margin-top: 1.4mm;
+  text-align: left;
+}
+figure figcaption b { color: #2447F5; }
+</style>
+</head>
+<body>
+<h1 id="skillbridge-project-report">SkillBridge — Project Report</h1>
+<p><strong>A web-based skill-sharing and knowledge-exchange platform built with Django and PostgreSQL</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Course / unit</strong></td>
+<td><code>[Course code and title]</code></td>
+</tr>
+<tr>
+<td><strong>Lecturer</strong></td>
+<td><code>[Lecturer name]</code></td>
+</tr>
+<tr>
+<td><strong>Group members</strong></td>
+<td><code>[Member 1 — Full name, Registration number]</code><br><code>[Member 2 — Full name, Registration number]</code><br><code>[Member 3 — Full name, Registration number]</code><br><code>[Member 4 — Full name, Registration number]</code></td>
+</tr>
+<tr>
+<td><strong>Date / submission</strong></td>
+<td>December 2026</td>
+</tr>
+<tr>
+<td><strong>Technology stack</strong></td>
+<td>HTML, CSS, JavaScript, Python, Django 6.0.11, PostgreSQL 18.7</td>
+</tr>
+<tr>
+<td><strong>Repository</strong></td>
+<td><code>D:\temb\ahmed</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Abstract.</strong> SkillBridge is a complete database-driven web application that lets people share practical skills and request short one-to-one learning sessions from each other. Members register, publish skills with clear session details, search and filter a public board, and send learning requests with a preferred date, time and goal. Teachers accept, decline or complete requests from a dashboard, while learners track and cancel their own. The site is built with Django templates, hand-written CSS and vanilla JavaScript on the front end, with all data stored in PostgreSQL. It demonstrates full CRUD, layered server-side validation, role-based access control, JavaScript-enhanced live filtering and a distinctive responsive interface. A suite of 102 automated tests and a scripted real-Chrome walkthrough verify the application against the PostgreSQL database.</p>
+</blockquote>
+<hr>
+<h2 id="1-introduction-and-problem-statement">1. Introduction and Problem Statement</h2>
+<p>Universities and communities are full of people with useful, practical skills: a student who automates spreadsheet reports, a neighbour who repairs bicycles, a classmate who paints watercolour postcards, someone who has learned to interview confidently. Yet finding a person who can teach one of those skills at a convenient time remains surprisingly hard.</p>
+<p>Existing alternatives each miss something. Formal classes are structured but costly and slow. Video tutorials are cheap but passive: the learner cannot ask questions or agree on a session. Social-media groups and messaging apps are informal but unstructured — requests get buried, there is no reliable record of who promised to teach whom, and nothing tracks whether a session happened.</p>
+<p><strong>SkillBridge</strong> fills the gap between informal word of mouth and formal coursework. A member lists a skill in a few minutes; a learner searches the board, reads a clear skill page and sends a structured request; both sides see the request through a small, explicit workflow. The design is deliberately lightweight: it asks for a date, a time and a short message rather than payments, video calls or long applications.</p>
+<h2 id="2-purpose-and-objectives">2. Purpose and Objectives</h2>
+<p>The purpose is to design, build, test and document a working web platform for peer-to-peer skill exchange. The specific objectives were:</p>
+<ol>
+<li>Design a normalised relational database with at least two related models and implement it in <strong>PostgreSQL</strong>.</li>
+<li>Provide <strong>registration and login</strong> with strong server-side validation and secure password storage.</li>
+<li>Let members <strong>publish, browse, search, filter, edit and delete</strong> skills, with each member able to manage only their own listings.</li>
+<li>Let learners <strong>request</strong> a skill and let teachers <strong>respond</strong>, with a status workflow that prevents invalid or duplicated requests.</li>
+<li>Give every member a <strong>dashboard</strong> that brings received requests, sent requests, upcoming sessions and history into one place.</li>
+<li>Deliver a <strong>responsive, accessible and visually distinctive</strong> interface using HTML, CSS and JavaScript.</li>
+<li>Verify the system with <strong>automated tests and a browser-based end-to-end walkthrough</strong>, and produce a short report, proposal and screenshots.</li>
+</ol>
+<p>All seven objectives were met.</p>
+<h2 id="3-target-users-and-use-cases">3. Target Users and Use Cases</h2>
+<table>
+<thead>
+<tr>
+<th>User group</th>
+<th>Typical use case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Student teachers</strong></td>
+<td>"I can help with Python automation. I publish a skill, receive two requests, accept one for Saturday morning and mark it completed afterwards."</td>
+</tr>
+<tr>
+<td><strong>Student learners</strong></td>
+<td>"I need to present my project confidently. I filter by Study &amp; Career, open <em>Interview storytelling</em>, read the format and send a request with a suggested time and my goal."</td>
+</tr>
+<tr>
+<td><strong>Community members</strong></td>
+<td>"I bake bread and want to learn basic bike repair. I register and use SkillBridge for occasional skill swaps."</td>
+</tr>
+<tr>
+<td><strong>Administrators / lecturers</strong></td>
+<td>"I sign in to the admin site to review categories, pause an inappropriate skill or inspect the requests."</td>
+</tr>
+</tbody>
+</table>
+<p>The role chosen at registration (<em>mostly learn</em>, <em>mostly teach</em> or <em>teach and learn</em>) only shapes the member's dashboard emphasis. Any member may teach and learn; publishing a first skill as a learner quietly widens the role to <em>teach and learn</em>.</p>
+<h2 id="4-technology-stack">4. Technology Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Choice</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markup</td>
+<td><strong>HTML5</strong> with Django templates</td>
+<td>Server-rendered pages are fast, indexable and work even if JavaScript fails</td>
+</tr>
+<tr>
+<td>Styling</td>
+<td><strong>Hand-written CSS</strong> (design tokens, eight modules)</td>
+<td>Precise control over an original visual identity; no heavy framework to override</td>
+</tr>
+<tr>
+<td>Behaviour</td>
+<td><strong>Vanilla JavaScript</strong></td>
+<td>Live filtering, confirmation modal, counters, password tools and mobile navigation without a build step</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td><strong>Python 3.14 + Django 6.0.11</strong></td>
+<td>Batteries-included ORM, authentication, forms, admin and security defaults</td>
+</tr>
+<tr>
+<td>Database</td>
+<td><strong>PostgreSQL 18.7 (Render)</strong> via <code>psycopg</code> 3</td>
+<td>Required by the brief; supports partial unique constraints, row locks and transactional integrity. SQLite and MongoDB are not used</td>
+</tr>
+<tr>
+<td>Static files</td>
+<td><strong>WhiteNoise</strong></td>
+<td>Efficient compressed static serving from the web process on Render</td>
+</tr>
+<tr>
+<td>Config</td>
+<td><code>python-dotenv</code>, <code>dj-database-url</code></td>
+<td>One <code>DATABASE_URL</code> drives every environment; secrets stay out of Git</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Django <code>TestCase</code>, <strong>Playwright</strong> with real Chrome</td>
+<td>102 database-backed tests plus browser verification of dynamic behaviour</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why PostgreSQL matters here.</strong> Two rules are enforced by the database itself, not only by Python code: unique skill titles per teacher, and <em>at most one open request per learner per skill</em>, expressed as a partial unique constraint over the <code>pending</code> and <code>accepted</code> statuses. Row-level locking (<code>select_for_update</code>) inside a transaction protects status changes.</p>
+<h2 id="5-system-design">5. System Design</h2>
+<h3 id="51-architecture">5.1 Architecture</h3>
+<p>SkillBridge follows Django's model–template–view flow in a single project (<code>skillbridge</code>) with one app (<code>core</code>):</p>
+<pre><code>Browser (HTML + CSS + vanilla JS)
+        │  HTTP GET/POST (+ AJAX fetch for /skills/ filters)
+        ▼
+Django URLs → Views → Forms (validation) → Models (ORM) → PostgreSQL (Render)
+        │                                   │
+        └──────── Templates (base + page + partials: header, footer, toasts, modal)
+</code></pre>
+<ul>
+<li><strong>URLs</strong> (<code>core/urls.py</code>) map clean, readable paths such as <code>/skills/&lt;slug&gt;/</code> and <code>/dashboard/</code>. Slugs are generated automatically from titles and kept unique.</li>
+<li><strong>Views</strong> (<code>core/views.py</code>) handle public pages, authentication, skill CRUD, booking creation, dashboards and the booking action endpoint. Pages that change state use POST with CSRF tokens; destructive or status actions are POST-only.</li>
+<li><strong>Templates</strong> share <code>base.html</code> (header, footer, icon sprite, toast region, confirmation modal). The skills results live in <code>partials/skill_grid.html</code>, which the same view can render alone for AJAX requests.</li>
+<li><strong>Static files</strong> are self-hosted: two WOFF2 fonts (Bricolage Grotesque for display, DM Sans for body), an SVG icon sprite, <code>static/js/app.js</code> and an <code>@import</code> chain of CSS modules.</li>
+<li><strong>Environment</strong>: <code>.env</code> (git-ignored) provides <code>DATABASE_URL</code>, <code>SECRET_KEY</code>, <code>DEBUG</code>, <code>ALLOWED_HOSTS</code>, CSRF origins and time zone.</li>
+</ul>
+<h3 id="52-database-models-and-relationships">5.2 Database models and relationships</h3>
+<pre><code>        User 1 ──────── * Skill * ──────── 1 Category
+                         │ 1
+                         │
+                         │ *
+        User (teacher) 1 ── * Booking * ── 1 User (learner)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Key fields</th>
+<th>Relationships and rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>User</strong> (custom, <code>AUTH_USER_MODEL</code>)</td>
+<td><code>username</code>, <code>email</code> (unique), <code>password</code> hash, <code>first_name</code>, <code>last_name</code>, <code>role</code>, <code>location</code>, <code>bio</code> (≤500), <code>created_at</code></td>
+<td>One user teaches many skills (<code>skills_taught</code>) and makes/receives many bookings (<code>bookings_made</code>, <code>bookings_received</code>). Computed helpers: <code>display_name</code>, <code>initials</code>, <code>avatar_tone</code>, <code>skills_shared_count</code></td>
+</tr>
+<tr>
+<td><strong>Category</strong></td>
+<td><code>name</code> (unique), <code>slug</code> (unique), <code>description</code>, <code>icon</code> (emoji), <code>tone</code></td>
+<td>One category groups many skills. <code>PROTECT</code> prevents deleting a category that still has skills</td>
+</tr>
+<tr>
+<td><strong>Skill</strong></td>
+<td><code>title</code>, <code>slug</code> (unique), <code>description</code> (≥40 chars), <code>level</code> (beginner / intermediate / advanced), <code>mode</code> (online / in person / hybrid), <code>duration_minutes</code> (15–480), <code>availability</code>, <code>location</code>, <code>is_active</code>, timestamps</td>
+<td><code>teacher → User</code> (CASCADE); <code>category → Category</code> (PROTECT). Unique <code>(teacher, title)</code>. In-person and hybrid skills require a location. Indexed on <code>(is_active, -created_at)</code> and <code>(category, is_active)</code></td>
+</tr>
+<tr>
+<td><strong>Booking</strong></td>
+<td><code>preferred_date</code>, <code>preferred_time</code>, <code>message</code> (≥15 chars), <code>status</code> (pending / accepted / declined / completed / cancelled), timestamps</td>
+<td><code>skill → Skill</code> (CASCADE), <code>learner → User</code>, <code>teacher → User</code>. Partial unique constraint <code>(learner, skill)</code> for open statuses. Indexed on <code>(teacher, status)</code> and <code>(learner, status)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The schema is created by a single migration, <code>core/migrations/0001_initial.py</code>, generated and applied against PostgreSQL.</p>
+<h3 id="53-routes-and-pages">5.3 Routes and pages</h3>
+<table>
+<thead>
+<tr>
+<th>Page group</th>
+<th>Routes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public</td>
+<td><code>/</code> (Home), <code>/about/</code> (About), <code>/skills/</code> (Explore skills + AJAX partial), <code>/skills/&lt;slug&gt;/</code> (Skill detail)</td>
+</tr>
+<tr>
+<td>Accounts</td>
+<td><code>/register/</code>, <code>/login/</code>, <code>POST /logout/</code></td>
+</tr>
+<tr>
+<td>Member (login required)</td>
+<td><code>/skills/add/</code>, <code>/skills/&lt;slug&gt;/edit/</code> (owner), <code>POST /skills/&lt;slug&gt;/delete/</code> (owner), <code>/skills/&lt;slug&gt;/book/</code>, <code>/dashboard/</code>, <code>/dashboard/skills/</code>, <code>/dashboard/profile/</code>, <code>POST /bookings/&lt;id&gt;/accept|decline|complete|cancel/</code></td>
+</tr>
+<tr>
+<td>Admin / errors</td>
+<td><code>/admin/</code> (staff), custom 403, 404 and 500 pages, <code>/favicon.ico</code> redirect</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-data-access-and-query-patterns">5.4 Data access and query patterns</h3>
+<p>Views use <code>select_related</code> to fetch teachers and categories with skills and bookings in a single query, and <code>annotate(Count(...))</code> for per-skill request counters and category skill counts. The dashboard splits received requests into pending, accepted (sorted by date/time), and history, and sent requests into open and closed, so templates stay simple and free of hidden queries. All public listings filter on <code>is_active=True</code> and <code>teacher__is_active=True</code>, which hides paused skills and skills of deactivated members everywhere — including search, category counts and home-page statistics.</p>
+<h2 id="6-features-implemented">6. Features Implemented</h2>
+<h3 id="61-registration-login-and-sessions">6.1 Registration, login and sessions</h3>
+<ul>
+<li><strong>Registration</strong> collects first name, last name, username, email, role, password twice and agreement to a community promise. The server checks required fields, minimum name length, email format, case-insensitive email uniqueness, Django's four password validators and matching passwords. Emails are stored lower-case.</li>
+<li><strong>Login</strong> accepts either username or email: if the identifier contains <code>@</code>, the form resolves it to the matching account's username and authenticates. Error messages do not reveal whether the account exists.</li>
+<li><strong>Remember me</strong> keeps the session for two weeks; otherwise it expires when the browser closes.</li>
+<li><strong>Safe redirects</strong>: a <code>next</code> parameter is honoured only when it points to the same host (open-redirect protection).</li>
+<li><strong>Logout</strong> is POST-only with CSRF protection.</li>
+</ul>
+<h3 id="62-browsing-search-and-live-filtering">6.2 Browsing, search and live filtering</h3>
+<p>The board at <code>/skills/</code> shows published skills nine per page. It supports free-text search (title, description, teacher name/username and category name), category chips with counts, level and mode filters, four sort orders (newest, title A–Z, shortest, longest) and pagination. Invalid filter values are ignored rather than causing errors.</p>
+<p>With JavaScript enabled, the filter form is intercepted: after a 260 ms debounce on typing, <code>fetch</code> requests the same URL with <code>X-Requested-With: XMLHttpRequest</code>. The view detects the header and returns only <code>partials/skill_grid.html</code>. The page parses the response with <code>DOMParser</code>, replaces the results region, updates the URL with <code>history.replaceState</code> and keeps pagination links working without reloads (delegated click handler). <code>AbortController</code> cancels superseded requests, and a stale-request token prevents loading indicators from being cleared early. If anything fails, the script falls back to a normal page navigation — and with JavaScript disabled the form works as a standard GET form.</p>
+<h3 id="63-skill-crud-and-ownership">6.3 Skill CRUD and ownership</h3>
+<p>Adding, editing and deleting skills require login. Editing and deleting fetch the skill with <code>slug=..., teacher=request.user</code>, so another member's skill simply returns <strong>404</strong> rather than leaking its existence. Deletion is POST-only and guarded by a confirmation modal that names the skill. Deleting a skill cascades its bookings. Slugs stay stable when a title is edited so that existing links keep working.</p>
+<h3 id="64-requesting-a-lesson-and-the-booking-workflow">6.4 Requesting a lesson and the booking workflow</h3>
+<p>The request page shows the skill and teacher beside a form with preferred date, start time and a message. Server-side validation blocks past dates, dates more than 180 days ahead, messages shorter than 15 characters, own skills, paused skills and duplicate open requests.</p>
+<p>Status changes go through <code>POST /bookings/&lt;id&gt;/&lt;action&gt;/</code>:</p>
+<pre><code>pending ──accept──▶ accepted ──complete──▶ completed
+   │                   │
+   ├──decline──▶ declined
+   └──cancel───▶ cancelled ◀──cancel── (from accepted)
+</code></pre>
+<p>The endpoint checks that the action is known, locks the booking row inside a transaction, verifies the user's role (teacher for accept/decline/complete, learner for cancel), and confirms the current status allows the transition. Wrong users receive <strong>403</strong>; wrong states leave the booking untouched and show an explanatory toast.</p>
+<h3 id="65-dashboards-and-profile">6.5 Dashboards and profile</h3>
+<p>The dashboard gives each member live counters, pending requests to answer (also shown as a badge in the header), accepted sessions sorted by date, upcoming sessions (accepted requests in the future), sent requests and history. Completed sessions appear in both the teacher's and learner's history and feed the "completed sessions" statistic on the dashboard and teacher panel. The <em>Manage skills</em> page lists every owned skill with published/paused state and request counts. The profile page edits name, email, role, location and bio.</p>
+<h3 id="66-admin">6.6 Admin</h3>
+<p>Django admin is configured for all four models. The custom user admin includes the SkillBridge profile fields and a matching add form; the skill admin lists filters, search, date hierarchy and bulk <strong>publish/pause</strong> actions; category and booking admins show helpful counts and related records.</p>
+<h3 id="67-interface-design-and-accessibility">6.7 Interface design and accessibility</h3>
+<p>The visual identity is a <strong>"skill swap board"</strong>: an ink/cobalt/lime palette, paper-white surfaces, thick outlines and offset shadows, ticket-like category stamps and pinned swap cards, with a bridge-arc logo motif repeated across the home hero and empty states. Fonts, icons and illustrations are all local — no third-party requests.</p>
+<p>Accessibility and responsiveness were built in: semantic landmarks, a skip link, labelled form controls with inline errors and <code>aria-describedby</code>, a keyboard-accessible confirmation modal with focus trap and focus restore, <code>aria-live</code> regions for toasts and AJAX results, Escape-to-close menus, visible focus rings, reduced-motion support and breakpoints from 1120 px down to 380 px. A single test run at 1440 px and 390 px showed no horizontal overflow on any page.</p>
+<h2 id="7-crud-and-validation-evidence">7. CRUD and Validation Evidence</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Create</th>
+<th>Read</th>
+<th>Update</th>
+<th>Delete</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>User / profile</strong></td>
+<td><code>/register/</code></td>
+<td>Profile shown in header, dashboard and teacher panel</td>
+<td><code>/dashboard/profile/</code></td>
+<td>— (admin can delete; not exposed publicly)</td>
+</tr>
+<tr>
+<td><strong>Skill</strong></td>
+<td><code>/skills/add/</code></td>
+<td>Board, search, detail page, manage page</td>
+<td><code>/skills/&lt;slug&gt;/edit/</code></td>
+<td><code>POST /skills/&lt;slug&gt;/delete/</code> with modal</td>
+</tr>
+<tr>
+<td><strong>Booking</strong></td>
+<td><code>/skills/&lt;slug&gt;/book/</code></td>
+<td>Dashboards, header badge, skill detail state</td>
+<td>accept / decline / complete / cancel</td>
+<td>Closed requests remain as history (no destructive delete)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Validation layers</strong></p>
+<ol>
+<li><strong>Browser hints</strong> — HTML input types, <code>min</code>/<code>max</code>, maxlength and JavaScript counters, password meter and location hint. Forms deliberately carry <code>novalidate</code> so that server-side validation errors are always shown and demonstrated; JavaScript only assists.</li>
+<li><strong>Django forms</strong> — required fields, lengths, choices, email uniqueness, password confirmation and validators, teacher-aware duplicate-title detection, description ≥ 40 characters, availability ≥ 5 characters, duration 15–480 minutes, location required for in-person/hybrid (and cleared for online), message ≥ 15 characters, date bounds, duplicate requests, profile email uniqueness excluding the current account.</li>
+<li><strong>Models and PostgreSQL</strong> — field validators, <code>Skill.clean()</code>, <code>Booking.clean()</code>/<code>clean_fields()</code>, unique constraints, <code>PROTECT</code> and the partial unique index. The view also catches <code>IntegrityError</code> as a last line of defence and turns it into a form error.</li>
+</ol>
+<p><strong>Examples of rejected input verified by tests:</strong> blank registration; duplicate email in different case; mismatched/weak password; unchecked terms; in-person skill without a location; 10- or 500-minute session; duplicate title for the same teacher; second open request (caught by form <em>and</em> database); past date; date 200 days ahead; one-letter message; accepting an already accepted request; completing a pending request; cancelling someone else's request.</p>
+<h2 id="8-testing-and-results">8. Testing and Results</h2>
+<h3 id="81-automated-test-suite">8.1 Automated test suite</h3>
+<p>Command: <code>.\.venv\Scripts\python.exe manage.py test</code> — <strong>102 tests, 102 passed</strong> against PostgreSQL on 29 December 2026. The suite creates and destroys its own PostgreSQL test database (<code>test_skillbridge_3i4n</code>), so production/demo data is untouched. Tests use a fast password hasher only in the test environment; the application keeps Django's default PBKDF2 hasher.</p>
+<table>
+<thead>
+<tr>
+<th>Test class</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ModelTests</code></td>
+<td style="text-align: right;">18</td>
+<td>User helpers, unique slugs and emails, title constraint, location/duration validation, category protection, cascades, booking teacher auto-fill, date range, self/inactive/duplicate rules and PostgreSQL constraint enforcement</td>
+</tr>
+<tr>
+<td><code>AuthTests</code></td>
+<td style="text-align: right;">16</td>
+<td>Registration success and all main validation failures, email uniqueness, safe <code>next</code> handling, login with username and email (case-insensitive), wrong password, login-required redirects, POST-only logout</td>
+</tr>
+<tr>
+<td><code>SkillBrowseTests</code></td>
+<td style="text-align: right;">16</td>
+<td>Live home/about stats, hiding paused skills and inactive teachers, pagination, search by title/teacher/category, category/level/mode/combined filters, sorting, AJAX partial-only response, related skills, paused visibility, custom 404</td>
+</tr>
+<tr>
+<td><code>SkillCrudTests</code></td>
+<td style="text-align: right;">16</td>
+<td>Login and ownership enforcement, create and role promotion, drafts, location/description/availability/duration validation, duplicate-title edge cases, editing (stable slug, clearing online location), deletion (405 on GET, 404 for non-owner, cascade)</td>
+</tr>
+<tr>
+<td><code>BookingFlowTests</code></td>
+<td style="text-align: right;">26</td>
+<td>Request page and defaults, successful creation, every validation error, own/paused/duplicate blocks, rebooking after cancellation, every action transition, 403/404/405 cases, teacher and learner dashboards, upcoming sessions</td>
+</tr>
+<tr>
+<td><code>ProfileTests</code></td>
+<td style="text-align: right;">5</td>
+<td>Profile update, duplicate email, short names, long bio, own email allowed, bio trimming</td>
+</tr>
+<tr>
+<td><code>AdminAndErrorTests</code></td>
+<td style="text-align: right;">5</td>
+<td>Admin access control, all admin pages render, bulk publish/pause, custom 404, favicon redirect</td>
+</tr>
+</tbody>
+</table>
+<p>The scripted walkthrough finished with <strong>42 of 42 checks passing</strong>, with no unexpected console errors or 5xx responses.</p>
+<p>Additional checks: <code>manage.py check</code> and <code>makemigrations --check --dry-run</code> are clean; <code>manage.py check --deploy</code> is clean with production settings; and a production-mode smoke test (<code>DEBUG=False</code>, HTTPS redirect, HSTS, WhiteNoise) passed 16/16 checks.</p>
+<h3 id="82-browser-walkthrough-real-chrome-local-server-render-postgresql">8.2 Browser walkthrough (real Chrome + local server + Render PostgreSQL)</h3>
+<p>The site was exercised end to end with a Playwright script driving headless Google Chrome:</p>
+<ul>
+<li>Register with an empty form shows 7 server-side validation errors; the strength meter scores a strong password 4/4; the show/hide button toggles the field.</li>
+<li>Successful registration logs in automatically, lands on the dashboard and shows a welcome toast.</li>
+<li>On the skill form, choosing <em>In person</em> marks the location field as required; a too-short description and missing location are rejected with 3 inline errors; the character counter tracks typing. A valid skill is published, appears on its detail page with the owner action card, is edited (title and 1-hour duration) and is later deleted with the confirmation modal, after which its URL returns 404.</li>
+<li>The booking form rejects an empty submit; a valid request appears as <em>Pending</em> in the learner's dashboard. The teacher sees it, accepts it through the confirmation modal, marks it completed, and the learner finds it as <em>Completed</em> in history. A second request is cancelled via the modal and moves to history as <em>Cancelled</em>.</li>
+<li>Logout from the user menu returns to the home page with a toast. Login as teacher and learner works.</li>
+<li>AJAX filtering: typing "python" returns 1 result and updates the URL without navigation; clearing the search returns all 12 published skills; the Creative Arts chip returns 2 skills; page 2 renders the remaining 3 cards.</li>
+<li>On a 390 px mobile viewport, the home page has zero horizontal overflow, the mobile menu opens, and Escape closes it.</li>
+<li>No uncaught JavaScript errors and no 5xx responses occurred.</li>
+</ul>
+<h3 id="83-screenshots">8.3 Screenshots</h3>
+<p>The screenshots below were captured in Chrome at 1440 × 900 (desktop) and 390 × 844 (mobile) using the seeded demo data. Full-resolution files are in <code>screenshots/</code>. Full-page captures are tall; the report shows a framed top section of each page (and the whole frame for dialogs and mobile views). Open the PNG files in <code>screenshots/</code> to see each full page.</p>
+<div class="shot-grid">
+<figure><img src="../screenshots/01-home.png" alt="SkillBridge home page"><figcaption><b>Figure 1.</b> Home page: hero, live stats, how it works, featured skills and categories.</figcaption></figure>
+<figure><img src="../screenshots/02-skills.png" alt="Explore skills board"><figcaption><b>Figure 2.</b> Explore skills: search, category chips, filters, sorting and skill cards.</figcaption></figure>
+<figure><img src="../screenshots/03-skill-detail.png" alt="Skill detail page"><figcaption><b>Figure 3.</b> Skill detail: session facts, description, teacher panel, request card and related skills.</figcaption></figure>
+<figure><img src="../screenshots/12-booking-page.png" alt="Booking request page"><figcaption><b>Figure 4.</b> Request a lesson: date, time and goal form beside the skill summary.</figcaption></figure>
+<figure><img src="../screenshots/05-register.png" alt="Register page"><figcaption><b>Figure 5.</b> Registration with role choices, community promise and certificate-style side panel.</figcaption></figure>
+<figure><img src="../screenshots/06-login.png" alt="Login page"><figcaption><b>Figure 6.</b> Login with username or email and a collapsible demo-account hint for class demos.</figcaption></figure>
+</div>
+
+<div class="page-break"></div>
+
+<div class="shot-grid">
+<figure><img src="../screenshots/07-teacher-dashboard.png" alt="Teacher dashboard"><figcaption><b>Figure 7.</b> Teacher dashboard: pending requests to answer, accepted sessions and history.</figcaption></figure>
+<figure><img src="../screenshots/11-learner-dashboard.png" alt="Learner dashboard"><figcaption><b>Figure 8.</b> Learner dashboard: stats, open requests with status and next steps.</figcaption></figure>
+<figure><img src="../screenshots/08-manage-skills.png" alt="Manage skills page"><figcaption><b>Figure 9.</b> Manage skills: published/paused state, request counts, edit and delete actions.</figcaption></figure>
+<figure><img src="../screenshots/09-add-skill.png" alt="Add skill form"><figcaption><b>Figure 10.</b> Share a skill: structured form with tips, character counter and publish switch.</figcaption></figure>
+<figure><img src="../screenshots/14-skill-validation.png" alt="Skill form validation errors"><figcaption><b>Figure 11.</b> Server-side validation: short description and missing location for an in-person skill.</figcaption></figure>
+<figure class="fit"><img src="../screenshots/17-accept-modal.png" alt="Confirmation modal"><figcaption><b>Figure 12.</b> Accessible confirmation modal before accepting a request.</figcaption></figure>
+</div>
+
+<div class="page-break"></div>
+
+<div class="shot-grid shots-mobile">
+<figure class="fit"><img src="../screenshots/10b-mobile-home-top.png" alt="Mobile home page"><figcaption><b>Figure 13.</b> Mobile home (390 px): stacked hero and swap-card art.</figcaption></figure>
+<figure class="fit"><img src="../screenshots/10c-mobile-nav.png" alt="Mobile navigation menu"><figcaption><b>Figure 14.</b> Mobile navigation panel with links and account actions.</figcaption></figure>
+<figure class="fit"><img src="../screenshots/13-register-validation.png" alt="Registration validation errors"><figcaption><b>Figure 15.</b> Empty registration submit: inline server-side errors on every required field.</figcaption></figure>
+<figure class="fit wide"><img src="../screenshots/19-delete-modal.png" alt="Delete confirmation modal"><figcaption><b>Figure 16.</b> Delete confirmation naming the skill, with focus-safe cancel and confirm buttons.</figcaption></figure>
+</div>
+
+<h2 id="9-security-and-data-integrity">9. Security and Data Integrity</h2>
+<ul>
+<li><strong>Passwords</strong> are hashed with Django's default PBKDF2 hasher and checked by Django's password validators; plaintext passwords are never stored.</li>
+<li><strong>CSRF protection</strong> is on for every POST form and POST-only action endpoint; logout and delete reject GET with 405.</li>
+<li><strong>Authorisation</strong>: login-required views redirect to login with <code>?next=</code>; ownership checks return 404 for other members' skills; booking actions raise 403 for the wrong user; admin requires staff and superuser status as appropriate.</li>
+<li><strong>Injection and XSS</strong>: the ORM parameterises queries; templates auto-escape user content. No raw SQL and no <code>|safe</code> on user data.</li>
+<li><strong>Race conditions</strong>: the partial unique constraint prevents duplicate open requests even if two requests arrive together; the view catches <code>IntegrityError</code>. Booking status updates lock the row with <code>select_for_update()</code> inside <code>transaction.atomic()</code>.</li>
+<li><strong>Redirects</strong>: <code>next</code> targets are validated with <code>url_has_allowed_host_and_scheme</code>.</li>
+<li><strong>Production configuration</strong>: when <code>DEBUG=False</code>, secure cookies are on by default; <code>SECURE_PROXY_SSL_HEADER</code> trusts Render's forwarded HTTPS header; WhiteNoise serves static files; secrets live in environment variables only. <code>X_FRAME_OPTIONS=DENY</code>, <code>nosniff</code> and a same-origin referrer policy are set.</li>
+<li><strong>Demo data</strong>: seed accounts use simple passwords for classroom demonstration and must be changed or removed before real use.</li>
+</ul>
+<h2 id="10-challenges-and-lessons-learned">10. Challenges and Lessons Learned</h2>
+<ul>
+<li><strong>Enforcing "one title per teacher" through a form.</strong> Because the teacher is assigned in the view rather than chosen in the form, Django's automatic unique-constraint check skipped the rule during form validation. A test-style probe exposed this and the form now takes the teacher explicitly and checks title uniqueness (case-insensitively) before saving; the database constraint remains as a backstop.</li>
+<li><strong>AJAX results replacing themselves.</strong> Replacing the <code>#skills-results</code> node meant a cached reference pointed at a detached element, so the loading state stopped appearing after the first filter. The script was corrected to look the node up on each request and to ignore stale finally blocks using a request token.</li>
+<li><strong>Keeping one board for people and scripts.</strong> Rendering the same partial for full-page and AJAX requests avoided duplicated markup. Delegated event handling for pagination links survives results replacement, and a standard GET fallback keeps the board usable without JavaScript.</li>
+<li><strong>Remote PostgreSQL latency.</strong> With the database hosted on Render, each page render performs several network round trips. Queries were trimmed with <code>select_related</code>, annotations and list materialisation, and tests use a fast hasher; correctness remained the priority.</li>
+<li><strong>Designing a recognisable identity.</strong> Instead of a generic template, the interface uses a consistent "swap board" language — outlined cards, offset shadows, ticket stamps, bridge arcs and two locally hosted typefaces — with tokens shared across all modules.</li>
+</ul>
+<h2 id="11-limitations-and-future-work">11. Limitations and Future Work</h2>
+<ul>
+<li><strong>No external deployment yet.</strong> The site runs locally against Render PostgreSQL; <code>Procfile</code>, <code>build.sh</code> and <code>render.yaml</code> are provided for deployment but no public URL exists at the time of writing.</li>
+<li><strong>No email delivery.</strong> Notifications are in-app only (dashboard lists, header badge, toasts); the email backend is the console backend.</li>
+<li><strong>No messaging or video.</strong> Arrangements for where/how to meet are made outside the platform once a request is accepted.</li>
+<li><strong>No file uploads.</strong> Avatars are generated from initials; skills have no images.</li>
+<li><strong>Single time zone.</strong> All dates and times are displayed in the server's configured time zone.</li>
+<li><strong>Future work:</strong> email reminders, password-reset emails via an SMTP provider, in-app messaging, calendar export, ratings after completed sessions, saved skills, richer admin analytics and a deploy button for Render.</li>
+</ul>
+<h2 id="12-conclusion">12. Conclusion</h2>
+<p>SkillBridge meets the brief: it is a working, database-backed web application built with HTML, CSS, JavaScript, Python, Django and PostgreSQL. Members can register and log in, publish and manage skills, search and filter the board interactively, request lessons, and follow those requests through a guarded status workflow across personal dashboards. CRUD operations, ownership rules and multi-layer validation are demonstrated in the interface and verified by 102 automated tests plus a real-browser walkthrough. The deliverable includes the source code, proposal, this report, screenshots and deployment-ready configuration.</p>
+<h2 id="13-group-contributions">13. Group Contributions</h2>
+<p>Group member names were not supplied while preparing this report; complete the table before submission.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Name / Registration</th>
+<th>Contributions (edit as appropriate)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>[Full name] — [Reg. no.]</code></td>
+<td>Proposal, database models, forms and validation, authentication</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>[Full name] — [Reg. no.]</code></td>
+<td>Views, CRUD, booking workflow, dashboards, admin</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>[Full name] — [Reg. no.]</code></td>
+<td>Visual design system, templates, JavaScript interactivity, responsiveness</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>[Full name] — [Reg. no.]</code></td>
+<td>Automated tests, Chrome walkthrough, screenshots, report, demo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<ul>
+<li>Django Software Foundation. <em>Django 6.0 documentation</em> — models, forms, authentication, testing, admin. https://docs.djangoproject.com/en/6.0/</li>
+<li>PostgreSQL Global Development Group. <em>PostgreSQL 18 documentation</em> — constraints and indexes. https://www.postgresql.org/docs/18/</li>
+<li>MDN Web Docs. <em>Fetch API, FormData, AbortController, DOMParser, History API</em>. https://developer.mozilla.org/</li>
+<li>Playwright. <em>Python documentation</em>. https://playwright.dev/python/</li>
+<li>WhiteNoise. <em>WhiteNoise documentation</em>. https://whitenoise.readthedocs.io/</li>
+</ul>
+<h2 id="appendix-a-demo-accounts-and-run-commands">Appendix A — Demo Accounts and Run Commands</h2>
+<p><strong>Demo accounts</strong> (password <code>SkillBridge2026!</code> unless noted): <code>amina</code> (learner), <code>maya</code>, <code>tunde</code>, <code>sofia</code>, <code>daniel</code>, <code>leila</code>, <code>noah</code> (teachers/members), <code>brian</code> (member); admin <code>admin</code> / <code>SkillBridgeAdmin2026!</code>.</p>
+<pre><code class="language-powershell"># from D:\temb\ahmed
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py runserver
+# open http://127.0.0.1:8000/
+
+.\.venv\Scripts\python.exe manage.py test      # 102 tests against PostgreSQL
+.\.venv\Scripts\python.exe manage.py check
+</code></pre>
+</body>
+</html>

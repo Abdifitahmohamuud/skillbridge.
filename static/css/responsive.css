@@ -1,0 +1,354 @@
+/* ==========================================================================
+   SkillBridge — responsive behaviour, motion preferences, print
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .hero-grid { gap: 32px; }
+  .swap-card { width: min(270px, 74%); padding: 17px 17px 15px; }
+  .swap-card-title { font-size: 1.28rem; }
+  .swap-card-learn { top: 188px; }
+  .swap-sticker { left: 28%; top: 156px; }
+  .detail-layout { grid-template-columns: minmax(0, 1fr) 310px; gap: 26px; }
+  .editor-grid { grid-template-columns: minmax(0, 1fr) 290px; gap: 22px; }
+  .booking-layout { grid-template-columns: minmax(0, 1fr) 310px; gap: 22px; }
+  .dash-grid { grid-template-columns: minmax(0, 1fr) 310px; gap: 20px; }
+}
+
+@media (max-width: 980px) {
+  .desktop-nav { display: none; }
+  .header-inner { gap: 12px; height: 70px; }
+  .mobile-menu { display: block; }
+  .header-cta { display: none; }
+  .header-actions { gap: 8px; }
+  .login-link { font-size: 0.9rem; padding: 7px 9px; }
+
+  .hero { padding-top: 36px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-bottom: 44px; }
+  .hero-copy { max-width: 700px; }
+  .hero-title { font-size: clamp(2.7rem, 8vw, 4.4rem); }
+  .hero-stage { min-height: 470px; width: min(100%, 580px); margin-inline: auto; }
+  .swap-card { width: min(300px, 70%); padding: 20px 20px 18px; }
+  .swap-card-title { font-size: 1.42rem; }
+  .swap-card-teach { top: 24px; left: 2%; }
+  .swap-card-learn { top: 188px; right: 2%; }
+  .swap-sticker { left: 30%; top: 158px; }
+  .swap-people { left: 4%; bottom: 4px; }
+  .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(n + 3) { border-top: 1.5px dashed var(--border); }
+  .how-section { padding-top: 112px; }
+
+  .section { padding: 72px 0; }
+  .section-head { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; margin-bottom: 32px; }
+  .section-head-inline { grid-template-columns: minmax(0, 1fr); }
+  .section-head-inline > .btn { justify-self: start; }
+  .section-lede { padding-bottom: 0; }
+
+  .steps-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .step-card { padding: 24px 24px 22px; }
+  .step-card .step-title { max-width: none; }
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .way-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .swap-note-wrap { padding-bottom: 10px; }
+  .cta-band { flex-direction: column; align-items: flex-start; padding: 36px 34px; gap: 24px; }
+  .cta-band-art { left: auto; right: -40px; width: 360px; opacity: 0.6; }
+  .cta-actions { flex-wrap: wrap; }
+
+  .about-hero { padding-top: 36px; }
+  .about-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 44px; }
+  .about-diagram { width: min(100%, 560px); margin-inline: auto; }
+  .purpose-section { padding-top: 108px; }
+  .purpose-grid,
+  .about-how-grid,
+  .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .purpose-statement,
+  .about-how-copy { position: static; }
+  .purpose-statement .section-title { max-width: none; }
+  .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-flow-item:nth-child(even) { margin-left: 0; }
+
+  .auth-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .auth-aside { padding: 34px 32px; }
+  .auth-card { padding: 30px 30px 28px; }
+
+  .board-hero { padding: 32px 0 38px; }
+  .board-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .board-ticket { justify-self: start; width: min(340px, 100%); }
+
+  .detail-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .detail-sidebar { position: static; }
+  .book-card { max-width: 520px; }
+  .detail-sidebar .sidebar-tip { max-width: 520px; }
+
+  .editor-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .editor-grid,
+  .booking-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .editor-aside,
+  .booking-aside { position: static; }
+  .editor-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .booking-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .booking-aside .booking-summary { grid-column: 1 / -1; }
+  .booking-aside .sidebar-tip { grid-column: 1 / -1; }
+
+  .dash-grid { grid-template-columns: minmax(0, 1fr); }
+  .dash-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .dash-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-side { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .dash-side .nextup-card { grid-column: 1 / -1; }
+
+  .manage-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+
+  .error-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .error-art { width: min(100%, 520px); }
+
+  .footer-grid { grid-template-columns: 1.4fr 0.8fr 0.8fr; gap: 30px; }
+  .footer-promise { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+  .footer-promise .footer-heading { width: 100%; margin-bottom: 0; }
+  .footer-promise p { font-size: 0.86rem; }
+}
+
+@media (max-width: 760px) {
+  .container { width: min(100% - 32px, var(--container)); }
+  .container-narrow { width: min(100% - 32px, 860px); }
+  html { scroll-padding-top: 84px; }
+  .site-header .container { width: min(100% - 28px, var(--container)); }
+
+  .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .hero-points { gap: 8px 16px; font-size: 0.86rem; }
+  .hero-stage { min-height: 440px; }
+  .swap-card { width: min(280px, 76%); padding: 17px; }
+  .swap-card-title { font-size: 1.3rem; }
+  .swap-card-learn { top: 180px; }
+  .swap-sticker { top: 146px; left: 26%; }
+  .avatar-more { font-size: 0.58rem; }
+  .stat { padding: 15px 16px; }
+  .stat dd { font-size: 1.75rem; }
+
+  .form-row,
+  .form-row-3 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .role-options { grid-template-columns: minmax(0, 1fr); }
+  .auth-card { padding: 26px 20px 22px; }
+  .auth-aside { padding: 28px 22px; }
+  .auth-title { font-size: 2rem; }
+  .aside-preview { height: 180px; }
+
+  .about-diagram { min-height: 420px; }
+  .diagram-node { width: min(200px, 54%); padding: 13px; }
+  .diagram-node-left { top: 20px; left: 14px; }
+  .diagram-node-right { right: 14px; bottom: 20px; }
+  .diagram-tag-one { left: 14px; bottom: 104px; }
+  .diagram-tag-two { top: 36px; right: 16px; }
+  .diagram-bridge { width: 52%; }
+  .diagram-node strong { font-size: 0.86rem; }
+  .purpose-block { padding: 20px 20px; }
+  .values-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .value-card { padding: 22px 20px 20px; }
+
+  .board-ticket { rotate: 1.2deg; }
+  .filter-panel { padding: 16px 14px 14px; }
+  .filter-search { flex-basis: 100%; }
+  .filter-selects { width: 100%; }
+  .filter-group { flex: 1 1 150px; min-width: 0; }
+  .select-shell select { width: 100%; min-width: 0; }
+  .category-filter legend { float: none; display: block; margin: 0 0 8px; }
+  .chip-row { gap: 6px; }
+  .board-cta { flex-direction: column; align-items: flex-start; padding: 22px 20px; gap: 16px; }
+  .board-cta .btn { width: 100%; }
+
+  .skill-grid { grid-template-columns: minmax(0, 1fr); }
+  .category-grid { grid-template-columns: minmax(0, 1fr); }
+  .swap-note { padding: 22px 20px 18px; }
+  .swap-note-caption { margin-top: 24px; }
+  .cta-band { padding: 30px 22px; }
+  .cta-actions { width: 100%; }
+  .cta-actions .btn { flex: 1 1 auto; }
+
+  .detail-facts { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .fact-tile { padding: 13px 14px; align-items: center; }
+  .detail-block-two { grid-template-columns: minmax(0, 1fr); }
+  .detail-description { padding: 18px 18px; }
+  .teacher-panel { flex-direction: column; gap: 12px; padding: 20px; }
+
+  .editor-card,
+  .booking-form-card { padding: 22px 18px; }
+  .editor-aside,
+  .booking-aside { display: flex; flex-direction: column; }
+  .form-section-title { font-size: 1.18rem; }
+  .editor-actions .btn { flex: 1 1 auto; }
+
+  .request-flow { flex-wrap: wrap; gap: 6px 4px; }
+  .request-flow-step { flex: 1 1 28%; }
+  .flow-line { display: none; }
+
+  .dash-stats { gap: 10px; }
+  .dash-stat { padding: 14px 14px 13px; }
+  .dash-stat-icon { width: 30px; height: 30px; top: 11px; right: 11px; }
+  .dash-stat-icon .icon { width: 0.95rem; height: 0.95rem; }
+  .dash-stat dt { max-width: 10ch; font-size: 0.74rem; }
+  .dash-panel { padding: 18px 14px 16px; }
+  .panel-head { flex-direction: column; gap: 8px; }
+  .session-row { flex-wrap: wrap; padding: 13px 12px; }
+  .session-side { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; padding-top: 4px; }
+  .request-head { flex-wrap: wrap; }
+  .request-actions { width: 100%; }
+  .request-actions form,
+  .request-actions .btn { flex: 1 1 auto; }
+  .empty-inline { flex-wrap: wrap; }
+  .empty-inline .btn { width: 100%; }
+  .dash-side { grid-template-columns: minmax(0, 1fr); }
+  .dash-head-main { flex-direction: column; align-items: flex-start; gap: 12px; }
+
+  .manage-card { padding: 18px 16px 16px; }
+  .manage-card-top { flex-direction: column; gap: 14px; }
+  .manage-actions { width: 100%; }
+  .manage-actions form,
+  .manage-actions .btn { flex: 1 1 auto; }
+  .manage-actions form .btn { width: 100%; }
+  .manage-skill-title { font-size: 1.26rem; }
+  .manage-icon { width: 42px; height: 42px; font-size: 1.25rem; }
+
+  .edit-safe { display: block; }
+  .error-art { padding: 14px 14px 8px; margin-top: 14px; }
+  .error-copy h1 { font-size: 2rem; }
+
+  .toast-region { bottom: 14px; right: 12px; left: 12px; width: auto; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; padding-bottom: 32px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-promise { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+
+  .modal-dialog { padding: 24px 20px 20px; }
+  .modal-actions .btn { flex: 1 1 auto; }
+}
+
+@media (max-width: 520px) {
+  .hero-title { font-size: clamp(2.35rem, 11.5vw, 3.1rem); }
+  .about-title { font-size: clamp(2.25rem, 10.5vw, 3rem); }
+  .board-hero-copy h1 { font-size: clamp(2.2rem, 10.5vw, 3rem); }
+  .detail-title { font-size: clamp(1.9rem, 9vw, 2.5rem); }
+  .hero-lede { font-size: 0.98rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; }
+  .hero-stage { min-height: 420px; }
+  .swap-card { width: min(252px, 80%); padding: 15px 15px 13px; box-shadow: 5px 5px 0 var(--ink); }
+  .swap-card-title { font-size: 1.14rem; }
+  .swap-card-learn { top: 176px; }
+  .swap-mini-tag { font-size: 0.7rem; }
+  .swap-sticker { top: 134px; left: 22%; padding: 8px 11px 8px 8px; }
+  .swap-sticker strong { font-size: 0.76rem; }
+  .swap-sticker small { font-size: 0.66rem; }
+  .swap-people { font-size: 0.74rem; }
+  .stat dt { font-size: 0.7rem; }
+  .stat dd { font-size: 1.5rem; }
+  .section-title { font-size: clamp(1.8rem, 8.2vw, 2.3rem); }
+
+  .diagram-node { width: 56%; }
+  .diagram-tag { padding: 5px 9px; font-size: 0.7rem; }
+  .diagram-tag-two { top: 30px; }
+  .diagram-tag-one { bottom: 112px; }
+  .swap-note-skill { font-size: 1.3rem; }
+
+  .auth-card { padding: 22px 15px 18px; border-radius: 24px; }
+  .auth-aside { padding: 24px 18px; border-radius: 24px; }
+  .aside-preview-card { width: 88%; }
+  .demo-hint-body { font-size: 0.8rem; }
+  .demo-role { display: block; min-width: 0; margin-bottom: 2px; }
+
+  .board-ticket { width: 100%; padding: 15px 18px 14px; }
+  .ticket-number { font-size: 2.8rem; }
+  .ticket-title { font-size: 1.08rem; }
+  .results-bar { align-items: flex-start; flex-direction: column; }
+  .pagination { gap: 8px; }
+  .page-btn { padding: 9px 12px; font-size: 0.82rem; }
+  .page-status { font-size: 0.78rem; }
+
+  .detail-description { font-size: 0.95rem; }
+  .book-card { padding: 20px 16px 18px; }
+  .teacher-panel-stats span { font-size: 0.72rem; }
+  .mini-steps li { padding: 13px 13px; }
+
+  .editor-card,
+  .booking-form-card { padding: 18px 14px; border-radius: 22px; }
+  .publish-toggle { padding: 13px 13px; gap: 12px; }
+  .request-flow { padding: 12px 8px; }
+  .request-flow-step strong { font-size: 0.78rem; }
+  .request-flow-step small { font-size: 0.68rem; }
+  .booking-summary { padding: 18px 16px 16px; }
+
+  .dash-head-actions { width: 100%; }
+  .dash-head-actions .btn { flex: 1 1 auto; }
+  .dash-stat { padding: 13px 12px 12px; }
+  .dash-stat-number { font-size: 1.95rem; }
+  .dash-stat-icon { position: static; margin-bottom: 8px; }
+  .dash-stat dt { max-width: none; }
+  .history-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .request-card { padding: 14px 13px 12px; }
+  .person-name { font-size: 0.9rem; }
+  .session-title { font-size: 1rem; }
+  .nextup-card,
+  .side-card { padding: 18px 15px 16px; }
+
+  .manage-head-actions { width: 100%; }
+  .manage-head-actions .btn { flex: 1 1 auto; }
+  .manage-title-wrap { gap: 10px; }
+  .manage-meta li { font-size: 0.72rem; }
+
+  .error-actions { flex-direction: column; align-items: stretch; }
+  .error-actions .btn { width: 100%; }
+
+  .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer-bottom { padding-bottom: 22px; }
+  .toast { padding: 11px 10px 11px 12px; }
+}
+
+@media (max-width: 380px) {
+  .brand-word { font-size: 1.32rem; }
+  .brand-mark { width: 34px; }
+  .user-menu-name { max-width: 72px; }
+  .hero-stage { min-height: 440px; }
+  .swap-card { width: 86%; }
+  .swap-card-learn { top: 200px; }
+  .swap-sticker { top: 158px; left: 10%; }
+  .swap-people { bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .hero-in,
+  .swap-card,
+  .swap-sticker,
+  .swap-people { opacity: 1 !important; translate: 0 0 !important; }
+}
+
+@media (hover: none) {
+  .skill-card:hover,
+  .step-card:hover,
+  .category-card:hover,
+  .value-card:hover,
+  .about-flow-item:hover { translate: 0 0; }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .toast-region,
+  .modal,
+  .skip-link,
+  .hero-bridge-art,
+  .swap-sticker,
+  .cta-band-art { display: none !important; }
+  body { background: #fff; color: #000; }
+  .section { padding: 20px 0; }
+  .skill-card,
+  .step-card,
+  .value-card,
+  .cta-band { box-shadow: none; }
+}

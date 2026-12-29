@@ -47,6 +47,9 @@
               <a href="{% url 'dashboard_skills' %}">{% icon 'book-open' %} My skills</a>
               <a href="{% url 'profile' %}">{% icon 'user' %} Edit profile</a>
               <a href="{% url 'add_skill' %}">{% icon 'plus' %} Share a skill</a>
+              {% if user.is_staff %}
+                <a href="{% url 'admin:index' %}">{% icon 'shield' %} Admin site</a>
+              {% endif %}
             </div>
             <form method="post" action="{% url 'logout' %}" class="user-menu-logout">
               {% csrf_token %}
@@ -72,6 +75,7 @@
               <a class="mobile-link {% if url_name == 'dashboard' %}is-active{% endif %}" href="{% url 'dashboard' %}">Dashboard {% if pending_requests_count %}<span class="nav-badge">{{ pending_requests_count }}</span>{% endif %}</a>
               <a class="mobile-link" href="{% url 'dashboard_skills' %}">My skills</a>
               <a class="mobile-link" href="{% url 'profile' %}">Edit profile</a>
+              {% if user.is_staff %}<a class="mobile-link" href="{% url 'admin:index' %}">Admin site {% icon 'arrow-up-right' %}</a>{% endif %}
             {% endif %}
           </nav>
           <div class="mobile-account">

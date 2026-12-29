@@ -4,7 +4,45 @@
 
 SkillBridge is a web-based skill-sharing and knowledge-exchange platform built with **HTML, CSS, JavaScript, Python, Django and PostgreSQL**. Members publish skills they can teach, browse and filter the public board, and send learning requests to each other. Teachers accept, decline or complete requests from their dashboard; learners track and cancel their own requests. Every member can be both a teacher and a learner.
 
-> **Project status:** the application is complete and tested locally against the supplied **Render PostgreSQL** database. It has **not** been deployed as a public web service; deployment files are included for that next step.
+> **Project status:** the application is complete and tested locally against the supplied **Render PostgreSQL** database. It has **not** been deployed as a public web service; deployment files (`Procfile`, `build.sh`, `render.yaml`) are included for that next step.
+
+---
+
+## Quick start after cloning
+
+Anyone who clones this repository can run the project locally in a few minutes. You need **Python 3.12+** (developed on Python 3.14) and a **PostgreSQL** database — the project uses PostgreSQL only and has no SQLite fallback.
+
+1. **Install the dependencies**
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1        # Windows PowerShell (macOS/Linux: source .venv/bin/activate)
+   pip install -r requirements.txt
+   ```
+2. **Create your `.env` file.** Copy `.env.example` to `.env`, then set `DATABASE_URL` to your PostgreSQL connection string (add `?sslmode=require` when connecting to Render from outside). The real `.env` is **not** in this repository because it holds private credentials.
+   ```powershell
+   Copy-Item .env.example .env          # then edit .env
+   ```
+   Minimal `.env`:
+   ```env
+   SECRET_KEY=dev-only-change-me
+   DEBUG=True
+   ALLOWED_HOSTS=localhost,127.0.0.1,[::1]
+   CSRF_TRUSTED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
+   DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require
+   TIME_ZONE=UTC
+   ```
+3. **Create the tables and load demo data**
+   ```powershell
+   python manage.py migrate
+   python manage.py seed_demo
+   ```
+4. **Start the site** and open <http://127.0.0.1:8000/>
+   ```powershell
+   python manage.py runserver
+   ```
+5. **Log in** with a demo account from the login page hint, for example `maya` / `SkillBridge2026!` (teacher) or `amina` / `SkillBridge2026!` (learner).
+
+> **No database credentials are committed.** The Render PostgreSQL URL and password live only in the private `.env`. Use your own PostgreSQL database, or ask the project owner for a connection URL. The supplied database is already migrated and seeded, so a fresh clone only needs `runserver`.
 
 ---
 
@@ -246,7 +284,7 @@ Only the request's teacher can accept/decline/complete; only the learner can can
 .\.venv\Scripts\python.exe manage.py test
 ```
 
-* **102 tests**, all passing against the Render PostgreSQL test database (`test_skillbridge_3i4n`).
+* **102 tests**, all passing against the PostgreSQL test database (for example `test_skillbridge_3i4n` on the supplied Render instance).
 * Tests use a fast password hasher (MD5) **for tests only**; production keeps PBKDF2.
 * The database role needs `CREATEDB` so Django can create/destroy the test database (the supplied Render role has it). No SQLite is used.
 
